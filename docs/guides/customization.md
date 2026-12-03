@@ -235,6 +235,7 @@ type Item = {
 
 const DataTable: TypedDataTable<Item> = BaseDataTable
 const DataTableColumn: TypedDataTableColumn<Item> = BaseDataTableColumn
+
 const items = [
   { id: 1, name: 'Анна' },
   { id: 2, name: 'Борис' },

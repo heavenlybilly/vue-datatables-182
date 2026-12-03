@@ -8,7 +8,7 @@ hero:
   actions:
     - theme: brand
       text: Начать работу
-      link: /api/
+      link: /guides/getting-started
     - theme: alt
       text: Миграция с 1.x
       link: /guides/migration

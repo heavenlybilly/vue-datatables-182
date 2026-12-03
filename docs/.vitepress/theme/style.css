@@ -1,0 +1,21 @@
+.lifecycle-diagram {
+  width: 100%;
+  margin-block: 24px;
+}
+
+.lifecycle-diagram img {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.lifecycle-diagram a {
+  display: block;
+}
+
+@media (min-width: 1280px) {
+  .lifecycle-diagram {
+    width: min(840px, calc(100% + 152px));
+    margin-left: -76px;
+  }
+}

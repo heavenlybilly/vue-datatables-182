@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, useTemplateRef } from 'vue'
 import {
   DataTable as BaseDataTable,
   DataTableColumn as BaseDataTableColumn,
@@ -12,7 +12,7 @@ type Item = { id: number; name: string }
 const DataTable: TypedDataTable<Item> = BaseDataTable
 const DataTableColumn: TypedDataTableColumn<Item> = BaseDataTableColumn
 
-const table = ref<InstanceType<typeof DataTable>>()
+const table = useTemplateRef<InstanceType<typeof DataTable>>('table')
 const items = [{ id: 1, name: 'Tarball consumer' }]
 const selectedCount = ref(0)
 function onSelection(payload: SelectionChangePayload<Item>) {

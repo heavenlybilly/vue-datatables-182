@@ -9,19 +9,19 @@
 
 ## Параметры
 
-| Параметр             | Тип                          | Значение по умолчанию и назначение                          |
-| -------------------- | ---------------------------- | ----------------------------------------------------------- |
-| `title`              | `string`                     | Пустой заголовок                                            |
-| `field`              | `string`                     | `undefined`; прямое имя поля записи                         |
-| `value`              | `(item: unknown) => unknown` | `undefined`; вычисляемое значение, приоритетнее `field`     |
-| `searchable`         | `boolean`                    | `false`; участие в локальном поиске                         |
-| `sortable`           | `boolean`                    | `false`; доступность сортировки                             |
-| `sortField`          | `string`                     | Для запроса используется `field`, если `sortField` не задан |
-| `width`              | `string`                     | `undefined`; размер колонки `CSS Grid`                      |
-| `textAlign`          | `left`, `center`, `right`    | `left`; выравнивание содержимого                            |
-| `sticky`             | `left` или `right`           | `undefined`; закрепление с выбранной стороны                |
-| `textOverflow`       | `wrap` или `ellipsis`        | `wrap`; перенос содержимого ячейки                          |
-| `headerTextOverflow` | `wrap` или `ellipsis`        | `wrap`; перенос заголовка                                   |
+| Параметр             | Тип                          | Значение по умолчанию и назначение                                                                                            |
+| -------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `title`              | `string`                     | Пустой заголовок                                                                                                              |
+| `field`              | `string`                     | `undefined`; прямое имя поля записи                                                                                           |
+| `value`              | `(item: unknown) => unknown` | `undefined`; вычисляемое значение, приоритетнее `field`                                                                       |
+| `searchable`         | `boolean`                    | `false`; учитывать значение колонки при поиске в локальном режиме; в удалённом режиме не используется                         |
+| `sortable`           | `boolean`                    | `false`; доступность сортировки                                                                                               |
+| `sortField`          | `string`                     | `undefined`; имя поля сортировки для удалённого запроса; по умолчанию используется `field`; в локальном режиме не применяется |
+| `width`              | `string`                     | `undefined`; размер колонки `CSS Grid`                                                                                        |
+| `textAlign`          | `left`, `center`, `right`    | `left`; выравнивание содержимого                                                                                              |
+| `sticky`             | `left` или `right`           | `undefined`; закрепление с выбранной стороны                                                                                  |
+| `textOverflow`       | `wrap` или `ellipsis`        | `wrap`; перенос содержимого ячейки                                                                                            |
+| `headerTextOverflow` | `wrap` или `ellipsis`        | `wrap`; перенос заголовка                                                                                                     |
 
 У локального компонента с типом `TypedDataTableColumn<T>` параметр `field`
 ограничен строковыми ключами `T`, а функция `value` принимает запись `T`.
@@ -193,6 +193,7 @@ type Invoice = {
 
 const DataTable: TypedDataTable<Invoice> = BaseDataTable
 const DataTableColumn: TypedDataTableColumn<Invoice> = BaseDataTableColumn
+
 const openedId = ref<number | null>(null)
 const items: Invoice[] = [{ id: 1, name: 'Счёт за услуги', amountCents: 125000 }]
 </script>

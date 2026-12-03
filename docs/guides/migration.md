@@ -138,7 +138,7 @@ createApp(App).use(VueDatatables182, { csrfToken: 'token' }).mount('#app')
 
 ```vue
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, useTemplateRef } from 'vue'
 import {
   DataTable,
   DataTableColumn,
@@ -153,7 +153,8 @@ const users = [
 ]
 const selectedKeys = ref<RowKey[]>([])
 const selectedNames = ref<string[]>([])
-const table = ref<InstanceType<typeof DataTable> | null>(null)
+
+const table = useTemplateRef<InstanceType<typeof DataTable>>('table')
 
 function selectionChanged({ items }: SelectionChangePayload) {
   selectedNames.value = items.map((item) => String(item.name))
@@ -242,8 +243,8 @@ function clear() {
 
 Метод `deselectAllRows` заменён на `clearSelection()`. В управляемом режиме
 он отправляет `update:selectedRowKeys` с пустым массивом; родитель подтверждает
-изменение состояния. Тип экземпляра выводится через
-`InstanceType<typeof DataTable>`.
+изменение состояния. `useTemplateRef<InstanceType<typeof DataTable>>('table')`
+связывает тип экземпляра с атрибутом `ref="table"`.
 
 ## Колонки
 

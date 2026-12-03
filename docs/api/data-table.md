@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import lifecycleUrl from '../assets/lifecycle.svg?url'
+</script>
+
 # Таблица `DataTable`
 
 `DataTable` координирует источник записей, состояние и отображение таблицы.
@@ -9,7 +13,19 @@
 
 ## Жизненный цикл
 
-![Инициализация, обработка данных, обновления и размонтирование DataTable](../assets/lifecycle.svg)
+<div class="lifecycle-diagram">
+  <a
+    aria-label="Открыть схему жизненного цикла в полном размере"
+    :href="lifecycleUrl"
+    rel="noopener"
+    target="_blank"
+  >
+    <img
+      alt="Инициализация, обработка данных, обновления и размонтирование DataTable"
+      src="../assets/lifecycle.svg"
+    >
+  </a>
+</div>
 
 ## Структура интерфейса
 

@@ -77,8 +77,10 @@ type User = {
 
 const DataTable: TypedDataTable<User> = BaseDataTable
 const DataTableColumn: TypedDataTableColumn<User> = BaseDataTableColumn
+
 const selectedCount = ref(0)
 const openedId = ref<number | null>(null)
+
 const users: User[] = [
   { id: 1, name: 'Анна', department: 'Продажи', balance: 12500 },
   { id: 2, name: 'Борис', department: 'Поддержка', balance: 8400 },

@@ -4,7 +4,7 @@ const russianTheme: DefaultTheme.Config = {
   nav: [
     {
       text: 'Руководства',
-      link: '/guides/typed-table',
+      link: '/guides/getting-started',
     },
     {
       text: 'API',
@@ -43,6 +43,10 @@ const russianTheme: DefaultTheme.Config = {
       {
         text: 'Руководства',
         items: [
+          {
+            text: 'Начало работы',
+            link: '/guides/getting-started',
+          },
           {
             text: 'Типизация строк',
             link: '/guides/typed-table',

@@ -11,7 +11,7 @@
 
 ```vue
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, useTemplateRef } from 'vue'
 import {
   DataTable as BaseDataTable,
   DataTableColumn as BaseDataTableColumn,
@@ -29,7 +29,9 @@ type User = {
 
 const DataTable: TypedDataTable<User> = BaseDataTable
 const DataTableColumn: TypedDataTableColumn<User> = BaseDataTableColumn
-const table = ref<InstanceType<typeof DataTable>>()
+
+const table = useTemplateRef<InstanceType<typeof DataTable>>('table')
+
 const selectedNames = ref<string[]>([])
 const users: User[] = [
   { id: 1, name: 'Анна', balance: 12500 },
@@ -104,7 +106,8 @@ function clear() {
 
 ## Ссылка на компонент и экспортируемые типы
 
-`InstanceType<typeof DataTable>` сохраняет методы `reload(): Promise<void>`
+`useTemplateRef<InstanceType<typeof DataTable>>('table')` связывает тип экземпляра
+с атрибутом `ref="table"` и сохраняет методы `reload(): Promise<void>`
 и `clearSelection(): void`.
 
 Из корня экспортируются `TypedDataTable<T>`, `TypedDataTableColumn<T>`,
