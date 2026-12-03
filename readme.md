@@ -318,8 +318,8 @@ const { DataTable, DataTableColumn } = createTypedTable<User>()
 компоненты импортируются непосредственно в файле, где используется таблица.
 Стандартные сообщения и адаптеры применяются автоматически.
 
-Плагин `VueDatatables182` нужен, когда общие сообщения, адаптеры или глобальная
-регистрация компонентов должны задаваться один раз для всего приложения:
+Плагин `VueDatatables182` нужен, когда общие сообщения, адаптеры или `CSRF`-токен
+должны задаваться один раз для всего приложения:
 
 ```ts
 import { createApp } from 'vue'
@@ -327,7 +327,7 @@ import { VueDatatables182 } from 'vue-datatables-182'
 import 'vue-datatables-182/dist/index.css'
 import App from './App.vue'
 
-createApp(App).use(VueDatatables182, { registerGlobally: true }).mount('#app')
+createApp(App).use(VueDatatables182, { csrfToken: 'token' }).mount('#app')
 ```
 
 Параметры конкретной таблицы имеют приоритет над значениями плагина. Полный

@@ -1,12 +1,10 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import { createSSRApp, defineComponent, h, nextTick } from 'vue'
+import { createSSRApp, defineComponent, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import DataTable from '../src/components/DataTable.vue'
-import Root from '../src/components/layout/Root.vue'
 import plugin from '../src/components/plugin'
 import { usePluginConfiguration } from '../src/components/plugin/configuration'
-import GlobalTable from './helpers/global-table'
 
 const Consumer = defineComponent({
   setup() {
@@ -28,16 +26,6 @@ describe('application configuration', () => {
       'empty',
     ])
     ;[first, second, empty, plain].forEach((wrapper) => wrapper.unmount())
-  })
-
-  it('registers global columns synchronously so they are available on the first render', async () => {
-    const wrapper = mount(GlobalTable, {
-      global: { plugins: [[plugin, { registerGlobally: true }]] },
-    })
-    await nextTick()
-    expect(wrapper.findComponent(Root).props('controller').columns).toHaveLength(1)
-    expect(wrapper.text()).toContain('Anna')
-    wrapper.unmount()
   })
 
   it('keeps SSR apps independent and performs no remote work during server rendering', async () => {

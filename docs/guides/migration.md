@@ -24,7 +24,8 @@
 | `Vue 2`, `Vue.use`              | `Vue ^3.5.0`, `createApp(...).use(...)` |
 | Файлы `.es.js` и `.umd.js`      | Импорт из корня пакета                  |
 | `DataTable`, `DataTableColumn`  | Те же компоненты                        |
-| `csrfToken`, `registerGlobally` | Параметры плагина в пределах приложения |
+| `csrfToken`                     | Параметр плагина в пределах приложения  |
+| `registerGlobally`              | Удалён; компоненты импортируются явно   |
 | `dist/index.css`                | Тот же путь к стилям                    |
 
 ### Параметры и состояние
@@ -80,7 +81,7 @@
 справочниках [таблицы](../api/data-table.md), [колонок](../api/data-table-column.md),
 [состояния](../api/state.md) и [HTTP-запросов](../api/remote.md).
 
-## Регистрация компонентов
+## Подключение компонентов
 
 Регистрация в `Vue 2`:
 
@@ -90,7 +91,9 @@ import { VueDatatables182 } from 'vue-datatables-182'
 Vue.use(VueDatatables182, { registerGlobally: true, defaultMethod: 'GET' })
 ```
 
-Регистрация в `Vue 3`:
+В `Vue 3` компоненты импортируются непосредственно в месте использования либо
+получаются из `createTypedTable<T>()`. Плагин настраивает только общие значения
+в пределах экземпляра приложения:
 
 ```ts
 import { createApp } from 'vue'
@@ -98,12 +101,12 @@ import { VueDatatables182 } from 'vue-datatables-182'
 import 'vue-datatables-182/dist/index.css'
 import App from './App.vue'
 
-createApp(App).use(VueDatatables182, { registerGlobally: true }).mount('#app')
+createApp(App).use(VueDatatables182, { csrfToken: 'token' }).mount('#app')
 ```
 
-Значение `registerGlobally` по умолчанию — `false`. При прямом импорте
-`DataTable` и `DataTableColumn` установка плагина не требуется. Готовый файл
-стилей подключается отдельным импортом.
+`DataTable` и `DataTableColumn` плагином глобально не регистрируются. Для работы
+компонентов установка плагина не требуется. Готовый файл стилей подключается
+отдельным импортом.
 
 Настройки адаптеров, сообщений и `CSRF` изолированы в пределах приложения.
 При серверном рендеринге для каждого запроса создаётся отдельный экземпляр

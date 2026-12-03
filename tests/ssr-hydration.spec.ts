@@ -1,8 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createSSRApp, defineComponent, h, nextTick } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { DataTable, DataTableColumn, Source, VueDatatables182 } from '../src'
-import GlobalTable from './helpers/global-table'
+import { DataTable, DataTableColumn, Source } from '../src'
 
 const LocalTable = defineComponent({
   setup: () => () =>
@@ -26,32 +25,29 @@ const LocalTable = defineComponent({
 })
 
 describe('SSR and hydration', () => {
-  it.each([LocalTable, GlobalTable])(
-    'renders local data and hydrates without warnings',
-    async (component) => {
-      const create = () => createSSRApp(component).use(VueDatatables182, { registerGlobally: true })
-      const html = await renderToString(create())
-      expect(html).toContain(component === LocalTable ? 'Alice' : 'Anna')
-      expect(html).not.toContain('Bob')
-      expect(html).toContain('role="table"')
-      const container = document.createElement('div')
-      container.innerHTML = html
-      document.body.append(container)
-      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-      const error = vi.spyOn(console, 'error').mockImplementation(() => {})
-      const app = create()
-      try {
-        app.mount(container)
-        await nextTick()
-        expect(container.textContent).toContain(component === LocalTable ? 'Alice' : 'Anna')
-        expect(warn).not.toHaveBeenCalled()
-        expect(error).not.toHaveBeenCalled()
-      } finally {
-        app.unmount()
-        container.remove()
-        warn.mockRestore()
-        error.mockRestore()
-      }
-    },
-  )
+  it('renders local data and hydrates without warnings', async () => {
+    const create = () => createSSRApp(LocalTable)
+    const html = await renderToString(create())
+    expect(html).toContain('Alice')
+    expect(html).not.toContain('Bob')
+    expect(html).toContain('role="table"')
+    const container = document.createElement('div')
+    container.innerHTML = html
+    document.body.append(container)
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const app = create()
+    try {
+      app.mount(container)
+      await nextTick()
+      expect(container.textContent).toContain('Alice')
+      expect(warn).not.toHaveBeenCalled()
+      expect(error).not.toHaveBeenCalled()
+    } finally {
+      app.unmount()
+      container.remove()
+      warn.mockRestore()
+      error.mockRestore()
+    }
+  })
 })
