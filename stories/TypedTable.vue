@@ -1,9 +1,16 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { type SelectionChangePayload, createTypedTable } from '../src'
+import {
+  DataTable as BaseDataTable,
+  DataTableColumn as BaseDataTableColumn,
+  type SelectionChangePayload,
+  type TypedDataTable,
+  type TypedDataTableColumn,
+} from '../src'
 
 type Item = { id: number; name: string }
-const { DataTable, DataTableColumn } = createTypedTable<Item>()
+const DataTable: TypedDataTable<Item> = BaseDataTable
+const DataTableColumn: TypedDataTableColumn<Item> = BaseDataTableColumn
 
 const table = ref<InstanceType<typeof DataTable>>()
 const items = [{ id: 1, name: 'Tarball consumer' }]

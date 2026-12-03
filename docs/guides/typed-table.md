@@ -1,19 +1,24 @@
-# Типизация строк через `createTypedTable`
+# Типизация строк таблицы
 
-Функция `createTypedTable<T>()` связывает тип записи с компонентами таблицы
-и колонки. Аргументы функции отсутствуют; тип передаётся как параметр `T`
-и должен быть объектом.
+Для строгой типизации записи импортируйте исходные компоненты под служебными
+именами и присвойте их локальным переменным с типами `TypedDataTable<T>` и
+`TypedDataTableColumn<T>`. Эта запись сохраняет подсказки параметров, слотов,
+событий и методов в шаблонах `Vue`, включая редакторы JetBrains.
 
-Фабрика возвращает исходные `DataTable` и `DataTableColumn`. Обёртки,
-дополнительная регистрация и отдельное состояние во время выполнения не создаются.
-Обычные импорты компонентов остаются доступны.
+Компоненты не оборачиваются и не создаются повторно во время выполнения.
 
 ## Пример
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { type SelectionChangePayload, createTypedTable } from 'vue-datatables-182'
+import {
+  DataTable as BaseDataTable,
+  DataTableColumn as BaseDataTableColumn,
+  type SelectionChangePayload,
+  type TypedDataTable,
+  type TypedDataTableColumn,
+} from 'vue-datatables-182'
 import 'vue-datatables-182/dist/index.css'
 
 type User = {
@@ -22,7 +27,8 @@ type User = {
   balance: number
 }
 
-const { DataTable, DataTableColumn } = createTypedTable<User>()
+const DataTable: TypedDataTable<User> = BaseDataTable
+const DataTableColumn: TypedDataTableColumn<User> = BaseDataTableColumn
 const table = ref<InstanceType<typeof DataTable>>()
 const selectedNames = ref<string[]>([])
 const users: User[] = [
@@ -99,25 +105,24 @@ function clear() {
 ## Ссылка на компонент и экспортируемые типы
 
 `InstanceType<typeof DataTable>` сохраняет методы `reload(): Promise<void>`
-и `clearSelection(): void`. Это относится к компоненту, полученному из фабрики.
+и `clearSelection(): void`.
 
-Из корня экспортируются `TypedTable<T>`, `TypedDataTable<T>`,
-`TypedDataTableColumn<T>`, `DataTableProps<T>`, `DataTableEmits<T>` и
-`DataTableColumnSlots<T>`. Эти типы подходят для параметров обёрток приложения
-и обработчиков событий.
+Из корня экспортируются `TypedDataTable<T>`, `TypedDataTableColumn<T>`,
+`DataTableProps<T>`, `DataTableEmits<T>` и `DataTableColumnSlots<T>`. Эти типы
+подходят для локальных псевдонимов компонентов, обёрток приложения и обработчиков
+событий.
 
 ## Ограничения
 
-- Обычный импорт `DataTable` не выводит тип слота автоматически из `items`.
-  Для единой схемы предназначена фабрика.
-- Для одной таблицы используются компоненты одной типизированной пары.
-  `Vue` не проверяет, что вложенная колонка получена именно из той же фабрики.
-- Фабрика не проверяет `JSON` сервера. Преобразование и проверка `unknown`
-  остаются обязанностью `responseAdapter`.
+- Обычный импорт `DataTable` не выводит тип записи автоматически из `items`.
+  Для строгой схемы нужны обе явные аннотации из примера.
+- `Vue` не проверяет, что таблица и вложенная колонка получили одинаковый `T`.
+- Типы не проверяют `JSON` сервера. Преобразование и проверка `unknown` остаются
+  обязанностью `responseAdapter`.
 - Стабильные ключи, уникальность записей и допустимые значения проверяются
   во время выполнения независимо от `TypeScript`.
 - Положительные и отрицательные примеры проверяются через `vue-tsc` в установленном
-  архиве. Подсказки конкретной версии `WebStorm` требуют проверки в редакторе.
+  архиве. Подсказки конкретной версии редактора требуют ручной проверки.
 
 Подробности компонентов: [таблица](../api/data-table.md),
 [колонки](../api/data-table-column.md).

@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { createTypedTable } from '../src'
+import {
+  DataTable as BaseDataTable,
+  DataTableColumn as BaseDataTableColumn,
+  type TypedDataTable,
+  type TypedDataTableColumn,
+} from '../src'
 import './customization.scss'
 
 type Item = {
@@ -9,7 +14,8 @@ type Item = {
   amount: number
 }
 
-const { DataTable, DataTableColumn } = createTypedTable<Item>()
+const DataTable: TypedDataTable<Item> = BaseDataTable
+const DataTableColumn: TypedDataTableColumn<Item> = BaseDataTableColumn
 
 withDefaults(
   defineProps<{

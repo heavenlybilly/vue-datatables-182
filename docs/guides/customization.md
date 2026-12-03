@@ -22,13 +22,21 @@
 
 ```vue
 <script setup lang="ts">
-import { createTypedTable } from 'vue-datatables-182'
+import {
+  DataTable as BaseDataTable,
+  DataTableColumn as BaseDataTableColumn,
+  type TypedDataTable,
+  type TypedDataTableColumn,
+} from 'vue-datatables-182'
 import 'vue-datatables-182/dist/index.css'
 
-const { DataTable, DataTableColumn } = createTypedTable<{
+type Item = {
   id: number
   name: string
-}>()
+}
+
+const DataTable: TypedDataTable<Item> = BaseDataTable
+const DataTableColumn: TypedDataTableColumn<Item> = BaseDataTableColumn
 
 const items = [{ id: 1, name: 'Проект Альфа' }]
 </script>
@@ -212,13 +220,21 @@ const items = [{ id: 1, name: 'Проект Альфа' }]
 
 ```vue
 <script setup lang="ts">
-import { createTypedTable } from 'vue-datatables-182'
+import {
+  DataTable as BaseDataTable,
+  DataTableColumn as BaseDataTableColumn,
+  type TypedDataTable,
+  type TypedDataTableColumn,
+} from 'vue-datatables-182'
 import 'vue-datatables-182/dist/index.css'
 
-const { DataTable, DataTableColumn } = createTypedTable<{
+type Item = {
   id: number
   name: string
-}>()
+}
+
+const DataTable: TypedDataTable<Item> = BaseDataTable
+const DataTableColumn: TypedDataTableColumn<Item> = BaseDataTableColumn
 const items = [
   { id: 1, name: 'Анна' },
   { id: 2, name: 'Борис' },

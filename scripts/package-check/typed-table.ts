@@ -1,4 +1,9 @@
-import { createTypedTable } from 'vue-datatables-182'
+import {
+  DataTable as BaseDataTable,
+  DataTableColumn as BaseDataTableColumn,
+  type TypedDataTable,
+  type TypedDataTableColumn,
+} from 'vue-datatables-182'
 
 type Item = {
   id: number
@@ -6,7 +11,9 @@ type Item = {
   balance: number
 }
 
-const { DataTable, DataTableColumn } = createTypedTable<Item>()
+const DataTable: TypedDataTable<Item> = BaseDataTable
+
+const DataTableColumn: TypedDataTableColumn<Item> = BaseDataTableColumn
 
 type Table = InstanceType<typeof DataTable>
 
@@ -93,6 +100,8 @@ export function checkTypedTable(table: Table, column: Column) {
   const value: Column['$props']['value'] = (item: string) => item
 
   return {
+    DataTable,
+    DataTableColumn,
     reload,
     field,
     key,

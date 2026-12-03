@@ -1,10 +1,18 @@
 <script setup lang="ts">
-import { createTypedTable } from 'vue-datatables-182'
+import {
+  DataTable as BaseDataTable,
+  DataTableColumn as BaseDataTableColumn,
+  type TypedDataTable,
+  type TypedDataTableColumn,
+} from 'vue-datatables-182'
 
-const { DataTable, DataTableColumn } = createTypedTable<{
+type Item = {
   id: number
   name: string
-}>()
+}
+
+const DataTable: TypedDataTable<Item> = BaseDataTable
+const DataTableColumn: TypedDataTableColumn<Item> = BaseDataTableColumn
 </script>
 
 <template>

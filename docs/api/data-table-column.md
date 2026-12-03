@@ -23,8 +23,8 @@
 | `textOverflow`       | `wrap` или `ellipsis`        | `wrap`; перенос содержимого ячейки                          |
 | `headerTextOverflow` | `wrap` или `ellipsis`        | `wrap`; перенос заголовка                                   |
 
-В типизированной паре из `createTypedTable<T>()` параметр `field` ограничен
-строковыми ключами `T`, а функция `value` принимает запись `T`.
+У локального компонента с типом `TypedDataTableColumn<T>` параметр `field`
+ограничен строковыми ключами `T`, а функция `value` принимает запись `T`.
 
 ## Идентификатор колонки
 
@@ -177,7 +177,12 @@
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { createTypedTable } from 'vue-datatables-182'
+import {
+  DataTable as BaseDataTable,
+  DataTableColumn as BaseDataTableColumn,
+  type TypedDataTable,
+  type TypedDataTableColumn,
+} from 'vue-datatables-182'
 import 'vue-datatables-182/dist/index.css'
 
 type Invoice = {
@@ -186,7 +191,8 @@ type Invoice = {
   amountCents: number
 }
 
-const { DataTable, DataTableColumn } = createTypedTable<Invoice>()
+const DataTable: TypedDataTable<Invoice> = BaseDataTable
+const DataTableColumn: TypedDataTableColumn<Invoice> = BaseDataTableColumn
 const openedId = ref<number | null>(null)
 const items: Invoice[] = [{ id: 1, name: 'Счёт за услуги', amountCents: 125000 }]
 </script>

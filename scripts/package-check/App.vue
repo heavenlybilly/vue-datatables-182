@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { type SelectionChangePayload, createTypedTable } from 'vue-datatables-182'
+import {
+  DataTable as BaseDataTable,
+  DataTableColumn as BaseDataTableColumn,
+  type SelectionChangePayload,
+  type TypedDataTable,
+  type TypedDataTableColumn,
+} from 'vue-datatables-182'
 import 'vue-datatables-182/dist/index.css'
 
 type Item = {
@@ -8,7 +14,8 @@ type Item = {
   name: string
 }
 
-const { DataTable, DataTableColumn } = createTypedTable<Item>()
+const DataTable: TypedDataTable<Item> = BaseDataTable
+const DataTableColumn: TypedDataTableColumn<Item> = BaseDataTableColumn
 
 const table = ref<InstanceType<typeof DataTable>>()
 const items = [

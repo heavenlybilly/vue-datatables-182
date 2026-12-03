@@ -59,20 +59,3 @@ export type TypedDataTableColumn<T extends object = RowItem> = DefineComponent<
   DataTableColumnSlots<T>,
   DataTableColumnEmits
 >
-
-export type TypedTable<T extends object> = {
-  DataTable: DefineComponent<
-    DataTableProps<T> & DataTableListeners<T>,
-    DataTableSlots,
-    DataTableEmits<T>,
-    DataTableMethods
-  >
-  DataTableColumn: DefineComponent<
-    Omit<DataTableColumnProps, 'field' | 'value'> & {
-      field?: Extract<keyof T, string>
-      value?: (item: T) => unknown
-    },
-    DataTableColumnSlots<T>,
-    DataTableColumnEmits
-  >
-}

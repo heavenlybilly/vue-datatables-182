@@ -12,18 +12,20 @@ import type {
   DataTableEmits,
   DataTableProps,
   DataTableSlots,
-  RowItem,
 } from './types'
 
 export const DataTable = DataTableComponent as unknown as DefineComponent<
-  DataTableProps & DataTableListeners<RowItem>,
+  DataTableProps<any> & DataTableListeners<any>,
   DataTableSlots,
-  DataTableEmits,
+  DataTableEmits<any>,
   DataTableMethods
 >
 
 export const DataTableColumn = DataTableColumnComponent as unknown as DefineComponent<
-  DataTableColumnProps,
-  DataTableColumnSlots,
+  Omit<DataTableColumnProps, 'field' | 'value'> & {
+    field?: any
+    value?: (item: any) => unknown
+  },
+  DataTableColumnSlots<any>,
   DataTableColumnEmits
 >

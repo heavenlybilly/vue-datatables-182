@@ -10,7 +10,7 @@
 - [Колонка `DataTableColumn`](data-table-column.md): значения, ключи и закрепление.
 - [Состояние](state.md): владение значениями, нормализация и переходы.
 - [Удалённый режим](remote.md): запросы, ответы и адаптеры.
-- [Типизация](../guides/typed-table.md): фабрика `createTypedTable<T>()`.
+- [Типизация](../guides/typed-table.md): локальные компоненты с типом записи `T`.
 - [Оформление](../guides/customization.md): `CSS`-переменные и визуальная настройка.
 - [Миграция](../guides/migration.md): переход с `1.x`.
 
@@ -33,7 +33,7 @@
 Компоненты, функции и типы импортируются из корня пакета:
 
 ```ts
-import { DataTable, DataTableColumn, createTypedTable } from 'vue-datatables-182'
+import { DataTable, DataTableColumn } from 'vue-datatables-182'
 ```
 
 Стили подключаются отдельно:
@@ -51,7 +51,6 @@ import 'vue-datatables-182/dist/index.css'
 Из корня пакета экспортируются:
 
 - `DataTable`, `DataTableColumn`, `VueDatatables182`;
-- `createTypedTable<T>()`;
 - `Source`, `SortDirection`, `TextAlign`, `Sticky`;
 - `defaultMessages`, `defaultRequestAdapter`, `defaultResponseAdapter`.
 
@@ -65,7 +64,7 @@ import 'vue-datatables-182/dist/index.css'
 | Таблица                   | `DataTableProps<T>`, `DataTableSlots`, `DataTableEmits<T>`, `Sort`                                                          |
 | Колонка                   | `DataTableColumnProps`, `DataTableColumnSlots<T>`, `CellSlotProps<T>`, `HeaderSlotProps`                                    |
 | Элементы управления       | `ToolbarSlotProps`, `SearchSlotProps`, `PaginationSlotProps`, `RowsPerPageSlotProps`                                        |
-| Типизированные компоненты | `TypedTable<T>`, `TypedDataTable<T>`, `TypedDataTableColumn<T>`                                                             |
+| Типизированные компоненты | `TypedDataTable<T>`, `TypedDataTableColumn<T>`                                                                              |
 | Записи                    | `RowItem`, `RowValue`, `RowKey`, `RowKeySelector<T>`                                                                        |
 | Сообщения и плагин        | `TableMessages`, `PageDetailsContext`, `PluginOptions`                                                                      |
 | Удалённый режим           | `TableFilter`, `RequestContext`, `BuiltRequest`, `RequestAdapter`, `BuiltResponse<T>`, `ResponseAdapter<T>`, `TableData<T>` |

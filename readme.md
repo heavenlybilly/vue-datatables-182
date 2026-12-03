@@ -49,10 +49,9 @@ import 'vue-datatables-182/dist/index.css'
 в основном слоте компонента и описываются через `DataTableColumn`. Каждое такое
 объявление задаёт заголовок, способ получения значения и поведение одной колонки.
 
-В примере используется тип записи `User`. Фабрика `createTypedTable<User>()`
-возвращает `DataTable` и `DataTableColumn`, параметры и слоты которых связаны
-с этим типом. Поэтому `field` ограничивается полями `User`, а значение `item`
-в слоте `cell` получает тот же тип.
+В примере используется тип записи `User`. Локальные компоненты аннотированы
+типами `TypedDataTable<User>` и `TypedDataTableColumn<User>`, поэтому `field`
+ограничивается полями `User`, а значение `item` в слоте `cell` получает тот же тип.
 
 В качестве источника примера выбран массив в локальном режиме. Различия между
 локальным и удалённым режимами описаны в следующих разделах.
@@ -60,7 +59,13 @@ import 'vue-datatables-182/dist/index.css'
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { type SelectionChangePayload, createTypedTable } from 'vue-datatables-182'
+import {
+  DataTable as BaseDataTable,
+  DataTableColumn as BaseDataTableColumn,
+  type SelectionChangePayload,
+  type TypedDataTable,
+  type TypedDataTableColumn,
+} from 'vue-datatables-182'
 import 'vue-datatables-182/dist/index.css'
 
 type User = {
@@ -70,7 +75,8 @@ type User = {
   balance: number
 }
 
-const { DataTable, DataTableColumn } = createTypedTable<User>()
+const DataTable: TypedDataTable<User> = BaseDataTable
+const DataTableColumn: TypedDataTableColumn<User> = BaseDataTableColumn
 const selectedCount = ref(0)
 const openedId = ref<number | null>(null)
 const users: User[] = [
@@ -166,10 +172,10 @@ function onSelection({ keys }: SelectionChangePayload<User>) {
 
 ### Типизация компонентов
 
-`createTypedTable<User>()` специализирует исходные компоненты только на уровне
-типов и не создаёт дополнительных обёрток во время выполнения. Тип `User`
-распространяется на `items`, `rowKey`, функцию `value`, события строк и слоты
-колонок. Полный контракт приведён в [руководстве по типизации](https://github.com/heavenlybilly/vue-datatables-182/blob/HEAD/docs/guides/typed-table.md).
+Явные аннотации специализируют исходные компоненты только на уровне типов и не
+создают дополнительных обёрток во время выполнения. Тип `User` распространяется
+на `items`, `rowKey`, функцию `value`, события строк и слоты колонок. Полный
+контракт приведён в [руководстве по типизации](https://github.com/heavenlybilly/vue-datatables-182/blob/HEAD/docs/guides/typed-table.md).
 
 ## Локальный режим
 
@@ -194,7 +200,12 @@ function onSelection({ keys }: SelectionChangePayload<User>) {
 
 ```vue
 <script setup lang="ts">
-import { createTypedTable } from 'vue-datatables-182'
+import {
+  DataTable as BaseDataTable,
+  DataTableColumn as BaseDataTableColumn,
+  type TypedDataTable,
+  type TypedDataTableColumn,
+} from 'vue-datatables-182'
 import 'vue-datatables-182/dist/index.css'
 
 type User = {
@@ -202,7 +213,8 @@ type User = {
   name: string
 }
 
-const { DataTable, DataTableColumn } = createTypedTable<User>()
+const DataTable: TypedDataTable<User> = BaseDataTable
+const DataTableColumn: TypedDataTableColumn<User> = BaseDataTableColumn
 </script>
 
 <template>
@@ -339,7 +351,7 @@ createApp(App).use(VueDatatables182, { csrfToken: 'token' }).mount('#app')
 | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | [Таблица](https://github.com/heavenlybilly/vue-datatables-182/blob/HEAD/docs/api/data-table.md)          | Параметры, слоты, события, методы и сообщения             |
 | [Колонки](https://github.com/heavenlybilly/vue-datatables-182/blob/HEAD/docs/api/data-table-column.md)   | Значения, ключи, отображение и закрепление                |
-| [Типизация](https://github.com/heavenlybilly/vue-datatables-182/blob/HEAD/docs/guides/typed-table.md)    | Фабрика `createTypedTable<T>()` и ограничения типов       |
+| [Типизация](https://github.com/heavenlybilly/vue-datatables-182/blob/HEAD/docs/guides/typed-table.md)    | Локальные типизированные компоненты и ограничения типов   |
 | [Оформление](https://github.com/heavenlybilly/vue-datatables-182/blob/HEAD/docs/guides/customization.md) | `CSS`-переменные, плотность и внешние элементы управления |
 | [Состояние](https://github.com/heavenlybilly/vue-datatables-182/blob/HEAD/docs/api/state.md)             | Управляемый и автономный режимы, нормализация и переходы  |
 | [Удалённый режим](https://github.com/heavenlybilly/vue-datatables-182/blob/HEAD/docs/api/remote.md)      | Запросы, ответы, адаптеры и обработка ошибок              |
