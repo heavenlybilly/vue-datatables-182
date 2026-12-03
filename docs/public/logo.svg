@@ -1,0 +1,31 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  role="img"
+  aria-labelledby="logo-title"
+>
+  <title id="logo-title">Vue Datatables 182</title>
+  <rect width="64" height="64" rx="15" fill="#111827"/>
+  <rect
+    x="15.5"
+    y="17.5"
+    width="33"
+    height="29"
+    rx="5.5"
+    fill="none"
+    stroke="#E2E8F0"
+    stroke-width="3"
+  />
+  <path
+    d="M17 28.5H47"
+    fill="none"
+    stroke="#818CF8"
+    stroke-width="3"
+  />
+  <path
+    d="M17 37.5H47M29.5 29V45"
+    fill="none"
+    stroke="#E2E8F0"
+    stroke-width="3"
+  />
+</svg>
