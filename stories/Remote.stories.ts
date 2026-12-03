@@ -4,7 +4,7 @@ import TableExample from './TableExample.vue'
 import { remoteHandlers } from './remote-handlers'
 
 const meta = {
-  title: 'Таблица/Удалённые данные',
+  title: 'Таблица/Удалённый режим',
   component: TableExample,
   args: { tableProps: { source: Source.REMOTE, url: '/storybook-api/rows', search: true } },
   beforeEach: ({ msw, parameters }) => {

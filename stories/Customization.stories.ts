@@ -68,7 +68,7 @@ export const LongHeaders: Story = {
   args: { longHeaders: true },
 }
 export const CustomControls: Story = {
-  name: 'Внешние поиск, размер страницы и пагинация',
+  name: 'Внешние поиск, количество записей и пагинация',
   args: { customControls: true },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

@@ -1,0 +1,403 @@
+# Переход с `1.x` на `2.0`
+
+Версия `2.0` предназначена для `Vue ^3.5.0` и использует `Composition API`.
+Пакет поставляется в формате `ESM`; сборки `CommonJS` и `UMD` отсутствуют.
+Приложения на `Vue 2` продолжают использовать версию `1.x`.
+
+Переход затрагивает регистрацию компонентов, состояние таблицы, выбор строк,
+описание колонок, обмен с сервером, события и публичные типы. Обновления одной
+зависимости недостаточно: прежние имена и формы данных не сохраняются как
+псевдонимы.
+
+Примеры `1.x` отмечены как `ts2` и `vue2`. Рядом с ними приведён эквивалентный
+код для `2.0`.
+
+## Быстрая карта изменений
+
+Таблица предназначена для поиска нового имени или эквивалента прежнего API.
+Подробности и примеры приведены в тематических разделах ниже.
+
+### Окружение и подключение
+
+| `1.x`                           | `2.0`                                   |
+| ------------------------------- | --------------------------------------- |
+| `Vue 2`, `Vue.use`              | `Vue ^3.5.0`, `createApp(...).use(...)` |
+| Файлы `.es.js` и `.umd.js`      | Импорт из корня пакета                  |
+| `DataTable`, `DataTableColumn`  | Те же компоненты                        |
+| `csrfToken`, `registerGlobally` | Параметры плагина в пределах приложения |
+| `dist/index.css`                | Тот же путь к стилям                    |
+
+### Параметры и состояние
+
+| `1.x`                                     | `2.0`                                          |
+| ----------------------------------------- | ---------------------------------------------- |
+| `filters`                                 | `filter`                                       |
+| `searching`                               | `search`                                       |
+| `showRangeInfo`                           | `showPageDetails`                              |
+| `rowSelection`                            | `selection`                                    |
+| `disallowSelectAll`                       | `allowSelectAll` с обратным значением          |
+| `rowsPerPageCount` как начальное значение | `defaultRowsPerPageCount`                      |
+| `orderBy`, `orderDirection`               | `sort` или `defaultSort` с `{ by, direction }` |
+| Массив выбранных объектов                 | `selectedRowKeys` или `defaultSelectedRowKeys` |
+
+Параметры `source`, `items`, `url`, `pagination`, `rowsPerPageOptions`,
+`numbering`, `rowsClickable` и `selectOnRowClick` сохраняются. Для удалённого
+режима обязателен непустой `url`.
+
+### Колонки и слоты
+
+| `1.x`                                  | `2.0`                                                        |
+| -------------------------------------- | ------------------------------------------------------------ |
+| `orderable`                            | `sortable`                                                   |
+| `fixedColumnsStart`, `fixedColumnsEnd` | `sticky="left"` или `sticky="right"` у колонки               |
+| Параметр и слот `actions`              | Обычная `DataTableColumn` со слотом `cell`                   |
+| `cell` с `{ item, index, number }`     | `cell` с `{ item, key, index, number }`                      |
+| Декодирование `HTML`-сущностей         | Обычный текст либо явное преобразование в `value` или `cell` |
+
+Параметры `field`, `title`, `width`, `textAlign` и `searchable` сохраняются.
+Слоты `topLeftBeforeActions`, `topLeftAfterActions` и `topRight` также сохранены
+и дополнены параметрами контекста.
+
+### События и методы
+
+| `1.x`                          | `2.0`                                                          |
+| ------------------------------ | -------------------------------------------------------------- |
+| `update:selected-rows`         | `update:selectedRowKeys` и `selectionChange`                   |
+| `row-click`                    | `rowClick` с `{ key, item }`                                   |
+| `loading-start`, `loading-end` | `requestStart`, `requestSuccess`, `requestError`, `requestEnd` |
+| `reload`                       | `reload(): Promise<void>`                                      |
+| `deselectAllRows`              | `clearSelection()`                                             |
+
+### Запросы и типы
+
+| `1.x`                         | `2.0`                                             |
+| ----------------------------- | ------------------------------------------------- |
+| `method`, `defaultMethod`     | `requestAdapter`, стандартный метод — `POST`      |
+| Произвольная структура ответа | `responseAdapter` → `{ items, total, filtered? }` |
+| Типы с префиксом `DT`         | Именованные типы из корня пакета                  |
+
+Старые имена не сохраняются как псевдонимы. Полный контракт доступен в
+справочниках [таблицы](../api/data-table.md), [колонок](../api/data-table-column.md),
+[состояния](../api/state.md) и [HTTP-запросов](../api/remote.md).
+
+## Регистрация компонентов
+
+Регистрация в `Vue 2`:
+
+```ts2
+import Vue from 'vue'
+import { VueDatatables182 } from 'vue-datatables-182'
+Vue.use(VueDatatables182, { registerGlobally: true, defaultMethod: 'GET' })
+```
+
+Регистрация в `Vue 3`:
+
+```ts
+import { createApp } from 'vue'
+import { VueDatatables182 } from 'vue-datatables-182'
+import 'vue-datatables-182/dist/index.css'
+import App from './App.vue'
+
+createApp(App).use(VueDatatables182, { registerGlobally: true }).mount('#app')
+```
+
+Значение `registerGlobally` по умолчанию — `false`. При прямом импорте
+`DataTable` и `DataTableColumn` установка плагина не требуется. Готовый файл
+стилей подключается отдельным импортом.
+
+Настройки адаптеров, сообщений и `CSRF` изолированы в пределах приложения.
+При серверном рендеринге для каждого запроса создаётся отдельный экземпляр
+приложения; конфигурация одного экземпляра не изменяет конфигурацию другого.
+
+## Состояние и выбор строк
+
+В `2.0` начальные и управляемые значения разделены. Выбор хранится по стабильным
+ключам записей, поэтому для каждой таблицы обязателен `rowKey`.
+
+Фрагмент старого шаблона:
+
+```vue2
+<data-table
+  :items="users"
+  :rows-per-page-count="10"
+  order-by="name"
+  order-direction="asc"
+  row-selection
+  searching
+  source="local"
+  @update:selected-rows="selectedRows = $event"
+>
+  <data-table-column field="name" orderable title="Имя" />
+</data-table>
+```
+
+В новом примере таблица самостоятельно хранит страницу, поиск и сортировку,
+а выбранные ключи передаются через `v-model:selected-row-keys`:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import {
+  DataTable,
+  DataTableColumn,
+  type RowKey,
+  type SelectionChangePayload,
+} from 'vue-datatables-182'
+import 'vue-datatables-182/dist/index.css'
+
+const users = [
+  { id: 1, name: 'Анна' },
+  { id: 2, name: 'Борис' },
+]
+const selectedKeys = ref<RowKey[]>([])
+const selectedNames = ref<string[]>([])
+const table = ref<InstanceType<typeof DataTable> | null>(null)
+
+function selectionChanged({ items }: SelectionChangePayload) {
+  selectedNames.value = items.map((item) => String(item.name))
+}
+async function refresh() {
+  await table.value?.reload()
+}
+function clear() {
+  table.value?.clearSelection()
+}
+</script>
+
+<template>
+  <button
+    type="button"
+    @click="refresh"
+  >
+    Обновить
+  </button>
+  <button
+    type="button"
+    @click="clear"
+  >
+    Снять выбор
+  </button>
+  <output aria-label="Выбранные имена">{{ selectedNames.join(', ') }}</output>
+  <DataTable
+    ref="table"
+    v-model:selected-row-keys="selectedKeys"
+    :default-rows-per-page-count="10"
+    :default-sort="{ by: 'name', direction: 'asc' }"
+    :items="users"
+    row-key="id"
+    selection
+    source="local"
+    @selection-change="selectionChanged"
+  >
+    <DataTableColumn
+      key="name"
+      field="name"
+      title="Имя"
+      searchable
+      sortable
+    />
+  </DataTable>
+</template>
+```
+
+### Начальные и управляемые значения
+
+В `1.x` один параметр мог использоваться как начальное значение. В `2.0`
+начальный параметр и управляемое значение имеют разные имена:
+
+| Состояние                      | Начальный параметр        | Управляемый параметр |
+| ------------------------------ | ------------------------- | -------------------- |
+| Страница                       | `defaultPage`             | `page`               |
+| Количество записей на странице | `defaultRowsPerPageCount` | `rowsPerPageCount`   |
+| Поиск                          | `defaultSearchQuery`      | `searchQuery`        |
+| Сортировка                     | `defaultSort`             | `sort`               |
+| Выбранные ключи                | `defaultSelectedRowKeys`  | `selectedRowKeys`    |
+
+Начальные параметры читаются один раз при монтировании. Если передан управляемый
+параметр, действие таблицы отправляет соответствующее событие `update:*`, а новое
+значение применяется после обновления параметра родителем.
+
+Режим определяется отдельно для каждого поля и не переключается в течение
+жизненного цикла экземпляра. Значение `sort=null` означает управляемое состояние
+без активной сортировки.
+
+### Ключи и выбранные записи
+
+Параметр `rowKey` обязателен. Он возвращает уникальную строку или конечное число;
+индекс строки не подходит для стабильного выбора. В состоянии выбора хранятся
+ключи, а не объекты записей. Событие `selectionChange` передаёт обе коллекции:
+`keys` и `items`.
+
+Выбор ограничен текущей страницей и очищается при изменении страницы, количества
+записей на странице, поиска или сортировки. Перенос выбора между страницами
+в контракт таблицы не входит.
+
+### Методы экземпляра
+
+Метод `reload()` возвращает `Promise<void>`. Завершение ожидания означает окончание
+операции, включая ошибку или отмену. Ошибка запроса передаётся через `requestError`,
+а не через отклонение результата `reload()`.
+
+Метод `deselectAllRows` заменён на `clearSelection()`. В управляемом режиме
+он отправляет `update:selectedRowKeys` с пустым массивом; родитель подтверждает
+изменение состояния. Тип экземпляра выводится через
+`InstanceType<typeof DataTable>`.
+
+## Колонки
+
+### Колонка действий
+
+Прежние параметр `actions` и слот `actions` заменяются обычной колонкой
+`DataTableColumn` с явным `key="actions"` и слотом `cell`. Для кнопок внутри
+ячейки используется `@click.stop`, если нажатие не должно выбирать строку
+или вызывать её обработчик. Пример находится в
+[справочнике колонок](../api/data-table-column.md).
+
+### Закрепление колонок
+
+Параметры `fixedColumnsStart` и `fixedColumnsEnd` заменены настройками
+`sticky="left"` и `sticky="right"` у конкретных колонок. Закреплённой колонке
+нужна положительная фиксированная ширина в `px`; значения `%`, `auto`, `fr`
+и выражения `calc()` для неё не подходят.
+
+### Ключи и значения колонок
+
+Колонки, определённые только через `value` или слот `cell`, требуют явного
+непустого строкового `key`. Поле `sort.by` содержит ключ колонки. Если ключ
+не задан, для колонки с `field="name"` он создаётся как `field:name`.
+На сервер передаётся `sortField`, а при его отсутствии — `field`.
+
+### Контекст слота `cell`
+
+Слот `cell` получает `item`, `key`, `index` и `number`. Индекс `index`
+начинается с нуля на текущей странице, а `number` учитывает пагинацию.
+Функция `value` имеет приоритет над `field` для отображения, поиска и сортировки.
+Слот `cell` заменяет только отображение: поиск и сортировка используют исходное
+значение колонки.
+
+### Текст и локальная сортировка
+
+`HTML`-сущности больше не декодируются автоматически. По умолчанию содержимое
+ячейки выводится как обычный текст. Локальная сортировка поддерживает однородные
+строки, конечные числа или логические значения; `null` и `undefined` остаются
+в конце. Объекты и смешанные типы не поддерживаются.
+
+## Запросы к серверу
+
+### Стандартный запрос
+
+По умолчанию отправляется `POST` с телом `JSON`. Оно содержит `filter`,
+а также включённые параметры страницы, поиска и сортировки. Если пагинация
+отключена, поля `page` и `perPage` отсутствуют.
+
+### Запрос `GET`
+
+Прежняя настройка `defaultMethod='GET'` не переносится автоматически. Для сервера,
+который принимает `GET`, параметры сериализуются в `URL` через `requestAdapter`:
+
+```ts
+import type { RequestAdapter } from 'vue-datatables-182'
+
+export const getRequest: RequestAdapter = ({ url, requestBody }) => {
+  const target = new URL(url, window.location.href)
+  Object.entries(requestBody).forEach(([key, value]) => {
+    if (value !== undefined) {
+      target.searchParams.set(
+        key,
+        typeof value === 'object' ? JSON.stringify(value) : String(value),
+      )
+    }
+  })
+  return { url: target.href, method: 'GET', credentials: 'same-origin' }
+}
+```
+
+Функция `getRequest` передаётся параметру таблицы `requestAdapter` или настройкам
+плагина. Доступ к `window` в этом примере выполняется внутри адаптера: удалённый
+запрос начинается после монтирования компонента. Для запросов к другому источнику
+настройки `credentials` и `headers` задаются явно. Автоматическое добавление
+`csrfToken` выполняется только для `POST` к тому же источнику. Тела `FormData`
+и произвольные `HTTP`-методы не поддерживаются.
+
+### Ответ сервера
+
+Стандартный ответ содержит `items`, `total` и необязательный `filtered`.
+Поле `total` обозначает общее количество записей, а `filtered` — количество
+результатов после фильтрации. При отсутствии `filtered` используется `total`.
+Оба счётчика — безопасные неотрицательные целые числа, причём `filtered <= total`.
+При `pagination=false` сервер возвращает весь отфильтрованный набор.
+
+Другой формат ответа преобразуется через `ResponseAdapter<Item>`. Входные данные
+имеют тип `unknown`; проверка структуры серверного `JSON` остаётся необходимой.
+Безусловное приведение типа не проверяет фактический ответ.
+Подробные правила изложены в [описании удалённого режима](../api/remote.md).
+
+## События
+
+| Прежнее событие                    | Новое событие и данные                                                    |
+| ---------------------------------- | ------------------------------------------------------------------------- |
+| `update:selected-rows` с объектами | `update:selectedRowKeys` с ключами; `selectionChange` с `{ keys, items }` |
+| `row-click` с прежней оболочкой    | `rowClick` с `{ key, item }`                                              |
+| `loading-start`                    | `requestStart` с `{ requestId, request }`                                 |
+| `loading-end`                      | `requestEnd` с `{ requestId, status }`                                    |
+
+В шаблонах имена обработчиков записываются через дефис: `@request-success`,
+`@request-error`, `@request-end`, `@row-click`, `@selection-change`.
+В `TypeScript` используются имена `requestSuccess`, `requestError` и другие
+экспортируемые контракты событий.
+
+Номер `requestId` увеличивается внутри экземпляра таблицы. Ошибка адаптера до
+построения запроса не создаёт `requestStart`. Отмена завершает попытку через
+`requestEnd` со статусом `aborted`. После размонтирования события не отправляются.
+Локальный режим не создаёт событий `HTTP`-запросов.
+
+## Типизация и импорты
+
+### Публичные типы
+
+Прежние типы с префиксом `DT` заменены именованными экспортами из корня пакета:
+`PluginOptions`, `RowKey`, `Sort`, `RequestAdapter`, `ResponseAdapter`
+и типами данных событий. Отдельного экспорта `DataTableMethods` нет.
+
+### Тип записи
+
+Для строгой типизации записей используется [фабрика `createTypedTable<Item>()`](typed-table.md).
+Она возвращает исходные компоненты с уточнёнными контрактами параметров, слотов
+и событий, не добавляя обёрток во время выполнения. Обычные импорты сохраняют
+общий тип `RowItem`.
+
+### Пути импорта
+
+Импорты старых файлов `dist/vue-datatables-182.es.js` и `dist/vue-datatables-182.umd.js`
+заменены импортами из `vue-datatables-182`. Стили подключаются из
+`vue-datatables-182/dist/index.css`.
+
+## Оформление и слоты
+
+### Оформление
+
+Настройки `Sass`, применявшиеся при сборке, заменены публичными `CSS`-переменными.
+Они задаются на корне таблицы или наследуются от родительского контейнера.
+Полный список находится в [справочнике оформления](customization.md).
+
+### Слоты
+
+Слоты панели инструментов сохранены и получают `selectedCount`, `loading`,
+`clearSelection` и `reload`. Старые слоты без параметров продолжают работать.
+Слоты `search`, `rowsPerPage` и `pagination` заменяют соответствующие элементы
+управления. Слот `header` меняет только содержимое заголовка колонки:
+сортировка активируется отдельной кнопкой.
+
+## Последовательность перехода
+
+1. Переход приложения на `Vue ^3.5.0` и сборку `ESM`.
+2. Замена путей импорта и способа регистрации компонентов.
+3. Перенос переименованных параметров, событий и методов по карте изменений.
+4. Добавление стабильного `rowKey` и перевод выбора с объектов на ключи.
+5. Разделение начальных и управляемых значений состояния.
+6. Перенос нестандартного серверного контракта в `requestAdapter` и
+   `responseAdapter`.
+7. Замена настроек `Sass` публичными `CSS`-переменными и обновление слотов.
+
+После перехода приложение использует только публичные импорты из корня пакета
+и не зависит от удалённых имён `1.x`.

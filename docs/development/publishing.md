@@ -78,7 +78,7 @@ npm publish ./release/package.tgz --ignore-scripts --access public --tag alpha
 
 ## Выпуск версии
 
-До выпуска выполняются проверки браузеров и IDE из [плана релиза](major-release-plan.md).
+До выпуска выполняются проверки браузеров и IDE из [плана релиза](release-plan.md).
 Пример команд для новой версии `2.0.0-alpha.1`:
 
 ```sh
