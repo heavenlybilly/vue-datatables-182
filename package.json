@@ -1,9 +1,9 @@
 {
   "name": "vue-datatables-182",
   "version": "2.0.0",
-  "description": "Datatables component for Vue 3",
+  "description": "Accessible Vue 3 data table with TypeScript, server-side pagination, sorting, search, row selection and sticky columns",
   "license": "MIT",
-  "homepage": "https://github.com/heavenlybilly/vue-datatables-182",
+  "homepage": "https://github.com/heavenlybilly/vue-datatables-182#readme",
   "main": "dist/index.js",
   "module": "dist/index.js",
   "type": "module",
@@ -79,15 +79,35 @@
   },
   "keywords": [
     "vue",
-    "datatables",
-    "component",
-    "vue-component",
     "vue3",
-    "vue-datatables"
+    "vue 3",
+    "vue-component",
+    "datatable",
+    "datatables",
+    "data table",
+    "data-table",
+    "vue datatable",
+    "vue3 datatable",
+    "vue table",
+    "table component",
+    "data grid",
+    "datagrid",
+    "typescript",
+    "composition api",
+    "pagination",
+    "server-side pagination",
+    "sorting",
+    "search",
+    "filtering",
+    "row selection",
+    "sticky columns",
+    "accessibility",
+    "aria",
+    "ssr"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/heavenlybilly/vue-datatables-182"
+    "url": "git+https://github.com/heavenlybilly/vue-datatables-182.git"
   },
   "bugs": {
     "url": "https://github.com/heavenlybilly/vue-datatables-182/issues"
