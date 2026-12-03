@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount } from 'vue'
+import { computed, onBeforeUnmount } from 'vue'
+import type { CSSProperties } from 'vue'
 import type { DataTableEmits, DataTableProps, DataTableSlots, RowItem } from '../types'
 import { useColumnRegistry } from './columns'
 import ColumnObserver from './columns/ColumnObserver'
@@ -55,6 +56,44 @@ const pluginConf = usePluginConfiguration()
 provideMessages(() => props.messages)
 
 const columnRegistry = useColumnRegistry<RowItem>()
+const compactWidth = computed(() => {
+  if (!props.scrollX || !columnRegistry.columns.length) {
+    return null
+  }
+
+  const width = columnRegistry.columns.reduce<number | null>((total, column) => {
+    if (total === null) {
+      return null
+    }
+
+    const value = column.width?.trim()
+
+    if (!value || !/^(?:\d+(?:\.\d+)?|\.\d+)px$/.test(value)) {
+      return null
+    }
+
+    const pixels = Number.parseFloat(value)
+
+    if (pixels <= 0) {
+      return null
+    }
+
+    return total + pixels
+  }, 0)
+
+  if (width === null) {
+    return null
+  }
+
+  return `${width + 2}px`
+})
+const compactWidthStyle = computed<CSSProperties>(() =>
+  compactWidth.value === null
+    ? {}
+    : {
+        '--dt182-compact-width': compactWidth.value,
+      },
+)
 
 const core = useCore({
   columnRegistry,
@@ -122,7 +161,11 @@ defineExpose({
 <template>
   <div
     class="dt182"
+    :class="{
+      'dt182--compact-width': compactWidth !== null,
+    }"
     :data-density="density"
+    :style="compactWidthStyle"
   >
     <column-observer
       :registry="columnRegistry"

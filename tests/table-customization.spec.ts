@@ -142,6 +142,49 @@ describe('table customization', () => {
     wrapper.unmount()
   })
 
+  it('wraps header text by default and preserves explicit ellipsis', () => {
+    const wrapper = mount(DataTable, {
+      props: { source: 'local', rowKey: 'id', items },
+      slots: {
+        default: () => [
+          h(DataTableColumn, { field: 'name', title: 'Wrapped by default' }),
+          h(DataTableColumn, {
+            field: 'id',
+            title: 'Explicit ellipsis',
+            headerTextOverflow: 'ellipsis',
+          }),
+        ],
+      },
+    })
+    const titles = wrapper.findAll('.dt182-column-title')
+    expect(titles[0].classes()).toContain('dt182-column-title--wrap')
+    expect(titles[1].classes()).not.toContain('dt182-column-title--wrap')
+    wrapper.unmount()
+  })
+
+  it('centers a sortable header as a functional group', () => {
+    const wrapper = mount(DataTable, {
+      props: { source: 'local', rowKey: 'id', items },
+      slots: {
+        default: () => [
+          h(DataTableColumn, {
+            field: 'name',
+            sortable: true,
+            textAlign: 'center',
+            title: 'Centered name',
+          }),
+        ],
+      },
+    })
+    const header = wrapper.get('.dt182-column')
+    expect(header.classes()).toEqual(
+      expect.arrayContaining(['dt182-column-sortable', 'dt182-column-align-center']),
+    )
+    expect(header.attributes('style')).toContain('text-align: center')
+    expect(header.find('.dt182-sort-column-btn').exists()).toBe(true)
+    wrapper.unmount()
+  })
+
   it('mounts shimmer only while loading', async () => {
     const wrapper = mount(BodyCellWrapper, { props: { loading: false } })
     expect(wrapper.find('.dt182-cell-loader').exists()).toBe(false)

@@ -16,6 +16,27 @@
     );
   }
 
+  &-align-center {
+    justify-content: center;
+    padding-right: var(--dt182-cell-padding-inline, 0.75rem);
+
+    .dt182-column-title {
+      flex: 0 1 auto;
+    }
+
+    .dt182-sort-column-btn {
+      position: static;
+      flex: 0 0 var(--dt182-sort-button-width, 2rem);
+      align-self: stretch;
+      margin-top: calc(
+        0px - var(--dt182-cell-padding-block, var(--dt182-density-padding-block, 0.625rem))
+      );
+      margin-bottom: calc(
+        0px - var(--dt182-cell-padding-block, var(--dt182-density-padding-block, 0.625rem))
+      );
+    }
+  }
+
   &-title {
     flex: 1;
     min-width: 0;

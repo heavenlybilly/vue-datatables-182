@@ -9,5 +9,6 @@ export const resolveColumnValue = (column: ColumnDef<RowItem>, item: RowItem): u
   return column.field === undefined ? undefined : item[column.field]
 }
 
-export const formatColumnValue = (value: unknown): string =>
-  value === null || value === undefined ? '' : String(value)
+export const formatColumnValue = (value: unknown): string => {
+  return value === null || value === undefined ? '' : String(value)
+}

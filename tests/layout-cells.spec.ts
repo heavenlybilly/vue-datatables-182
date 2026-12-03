@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import { h, nextTick } from 'vue'
+import { h, nextTick, ref } from 'vue'
 import DataTable from '../src/components/DataTable.vue'
 import DataTableColumn from '../src/components/DataTableColumn.vue'
 import TableRow from '../src/components/layout/table/body/TableRow.vue'
@@ -13,6 +13,40 @@ const items = [
 ]
 
 describe('cell layout and scope', () => {
+  it('uses compact width only when every scrolling column has a fixed pixel width', async () => {
+    const secondWidth = ref<string | undefined>('160px')
+    const wrapper = mount(DataTable, {
+      props: {
+        source: Source.LOCAL,
+        rowKey: 'id',
+        items,
+        scrollX: true,
+      },
+      slots: {
+        default: () => [
+          h(DataTableColumn, { field: 'id', title: 'Id', width: '80px' }),
+          h(DataTableColumn, {
+            field: 'name',
+            title: 'Name',
+            width: secondWidth.value,
+          }),
+        ],
+      },
+    })
+    await nextTick()
+    expect(wrapper.classes()).toContain('dt182--compact-width')
+    expect(wrapper.attributes('style')).toContain('--dt182-compact-width: 242px')
+    secondWidth.value = undefined
+    await nextTick()
+    expect(wrapper.classes()).not.toContain('dt182--compact-width')
+    secondWidth.value = '160px'
+    await nextTick()
+    expect(wrapper.classes()).toContain('dt182--compact-width')
+    await wrapper.setProps({ scrollX: false })
+    expect(wrapper.classes()).not.toContain('dt182--compact-width')
+    wrapper.unmount()
+  })
+
   it('uses the same sticky order, offsets, classes and alignment for header and body', async () => {
     const wrapper = mount(DataTable, {
       props: {

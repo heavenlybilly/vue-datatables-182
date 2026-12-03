@@ -10,6 +10,7 @@ const processingFields = [
   'sortable',
   'sortField',
 ] as const
+
 const appearanceFields = [
   'title',
   'width',

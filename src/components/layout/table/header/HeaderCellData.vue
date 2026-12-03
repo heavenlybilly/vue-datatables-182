@@ -25,6 +25,10 @@ const classValue = computed(() => {
     value.push('dt182-column-sortable')
   }
 
+  if (props.column.textAlign === 'center') {
+    value.push('dt182-column-align-center')
+  }
+
   if (props.column.className) {
     value.push(props.column.className)
   }
@@ -63,7 +67,7 @@ const onClick = () => {
     <span
       class="dt182-column-title"
       :class="{
-        'dt182-column-title--wrap': column.headerTextOverflow === 'wrap',
+        'dt182-column-title--wrap': column.headerTextOverflow !== 'ellipsis',
       }"
       :title="column.title"
     >
