@@ -1,8 +1,9 @@
-import DataTable from './components/DataTable.vue'
-import DataTableColumn from './components/DataTableColumn.vue'
 import VueDatatables182 from './components/plugin'
+import { DataTable, DataTableColumn } from './public-components'
 
 export { DataTable, DataTableColumn, VueDatatables182 }
+
+export type { DefineComponent } from './component-declarations'
 
 export { createTypedTable } from './create-typed-table'
 

@@ -38,6 +38,14 @@ try {
     throw new Error('Internal types leaked into declarations')
   }
 
+  if (!contents[1].includes('declare const DataTable: DefineComponent<')) {
+    throw new Error('Named component declaration is missing')
+  }
+
+  if (/\b__VLS_/.test(contents[1])) {
+    throw new Error('Vue language service internals leaked into public types')
+  }
+
   await rename(staging, 'dist')
 } catch (error) {
   await Promise.all([remove(staging), remove('dist')])
