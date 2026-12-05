@@ -1,6 +1,6 @@
 {
   "name": "vue-datatables-182",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Accessible Vue 3 data table with TypeScript, server-side pagination, sorting, search, row selection and sticky columns",
   "license": "MIT",
   "homepage": "https://heavenlybilly.github.io/vue-datatables-182/",
