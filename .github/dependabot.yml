@@ -1,0 +1,87 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+
+    schedule:
+      interval: monthly
+
+    open-pull-requests-limit: 5
+
+    cooldown:
+      default-days: 7
+
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+
+      - dependency-name: vue
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-patch
+
+      - dependency-name: "@vue/server-renderer"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-patch
+
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-minor
+
+      - dependency-name: vue-tsc
+        update-types:
+          - version-update:semver-minor
+
+    groups:
+      linting:
+        patterns:
+          - "*eslint*"
+          - "*prettier*"
+          - "*stylelint*"
+
+      testing:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+          - "jsdom"
+
+      storybook:
+        patterns:
+          - "storybook"
+          - "@storybook/*"
+
+      build-tools:
+        patterns:
+          - "vite"
+          - "@vitejs/*"
+          - "rollup"
+          - "@rollup/*"
+
+    commit-message:
+      prefix: chore
+      include: scope
+
+  - package-ecosystem: github-actions
+    directory: /
+
+    schedule:
+      interval: monthly
+
+    open-pull-requests-limit: 3
+
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+    commit-message:
+      prefix: chore
+      include: scope
