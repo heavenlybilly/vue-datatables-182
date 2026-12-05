@@ -45,7 +45,7 @@ jobs:
         run: npm run check:release -- "$GITHUB_REF_NAME" release/package.tgz
 
       - name: Upload checked package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: checked-package-node-24
           path: release/
