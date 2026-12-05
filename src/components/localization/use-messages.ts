@@ -2,20 +2,30 @@ import { computed, inject, provide } from 'vue'
 import type { ComputedRef, InjectionKey } from 'vue'
 import type { TableMessages } from '../../types/messages'
 import { usePluginConfiguration } from '../plugin/configuration'
-import { defaultMessages } from './default-messages'
+import { englishMessages } from './english-messages'
+import { russianMessages } from './russian-messages'
 
 const messagesKey: InjectionKey<ComputedRef<Readonly<TableMessages>>> = Symbol('Table messages')
 
-export function provideMessages(local: () => Partial<TableMessages> | undefined) {
+const builtInMessages: Readonly<Record<string, Readonly<TableMessages>>> = {
+  en: englishMessages,
+  ru: russianMessages,
+}
+
+export function provideMessages(
+  localLocale: () => string | undefined,
+  localMessages: () => ((locale: string) => Partial<TableMessages>) | undefined,
+) {
   const configuration = usePluginConfiguration()
 
   provide(
     messagesKey,
     computed(() => {
+      const locale = localLocale() ?? configuration.locale ?? 'en'
       const messages = {
-        ...defaultMessages,
+        ...(builtInMessages[locale] ?? englishMessages),
       }
-      ;[configuration.messages, local()].forEach((override) => {
+      ;[configuration.messages?.(locale), localMessages()?.(locale)].forEach((override) => {
         const entries = Object.entries(override ?? {}).filter(([, value]) => value !== undefined)
 
         Object.assign(messages, Object.fromEntries(entries))
@@ -29,6 +39,6 @@ export function provideMessages(local: () => Partial<TableMessages> | undefined)
 export function useMessages() {
   return inject(
     messagesKey,
-    computed(() => defaultMessages),
+    computed(() => englishMessages),
   )
 }

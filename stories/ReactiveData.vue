@@ -23,6 +23,7 @@ function update() {
   </button>
   <DataTable
     :items="items"
+    locale="ru"
     row-key="id"
     selection
     source="local"

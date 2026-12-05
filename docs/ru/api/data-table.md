@@ -39,7 +39,8 @@ import lifecycleUrl from '../../assets/lifecycle.svg?url'
 
 | Параметр                  | Тип                         | По умолчанию и поведение                                                               |
 | ------------------------- | --------------------------- | -------------------------------------------------------------------------------------- |
-| `messages`                | `Partial<TableMessages>`    | Конфигурация приложения или `defaultMessages`; переданные ключи имеют приоритет        |
+| `locale`                  | `string`                    | Конфигурация приложения или `'en'`; встроены локали `en` и `ru`                        |
+| `messages`                | `TableMessagesResolver`     | Функция точечного переопределения сообщений для эффективной локали                     |
 | `source`                  | `local` или `remote`        | `'remote'`; определяет обработку `items` в браузере или получение записей с сервера    |
 | `items`                   | `readonly RowItem[]`        | `[]`; исходный массив записей режима `local`                                           |
 | `url`                     | `string`                    | `undefined`; в режиме `remote` требуется непустой адрес                                |
@@ -183,15 +184,86 @@ import lifecycleUrl from '../../assets/lifecycle.svg?url'
 
 ## Сообщения и локализация
 
-Стандартные подписи задаются объектом `messages`. Приоритет значений:
-параметр `DataTable` → конфигурация приложения → `defaultMessages`. Допустим частичный
-объект; отсутствующие значения наследуются со следующего уровня.
+Локаль задаётся параметром `locale`. Приоритет значения: параметр `DataTable` →
+конфигурация приложения → `'en'`. В пакет входят полные английский (`en`) и
+русский (`ru`) словари. Для неизвестной локали основой становится английский
+словарь, поэтому приложение может добавить любой язык через `messages`.
 
-Функциями задаются сообщения `page`, `sort`, `selectRow`, `activateRow` и
-`pageDetails`. Остальные ключи: `tableLabel`, `search`, `searchPlaceholder`,
-`clearSearch`, `rowsPerPage`, `pagination`, `firstPage`, `previousPage`,
-`nextPage`, `lastPage`, `selectAll`, `numbering`, `selection`, `loading`, `empty`,
-`noResults`, `error` и `retry`.
+```vue
+<script setup lang="ts">
+import { DataTable } from 'vue-datatables-182'
+</script>
 
-Тип объекта — `Partial<TableMessages>`. Слоты состояний имеют приоритет над
-соответствующими стандартными сообщениями.
+<template>
+  <DataTable
+    locale="ru"
+    row-key="id"
+    :messages="
+      (locale) => ({
+        empty: locale === 'ru' ? 'Записей пока нет.' : 'No records yet.',
+      })
+    "
+  />
+</template>
+```
+
+`messages` — функция типа `TableMessagesResolver`, которая получает эффективную
+локаль и возвращает `Partial<TableMessages>`. Приоритет сообщений: функция
+компонента → функция из конфигурации приложения → встроенный словарь выбранной
+локали → английский словарь. Значения `undefined` не перекрывают следующий уровень.
+
+Настройки по умолчанию для всех таблиц задаются при установке плагина:
+
+```ts
+import { createApp } from 'vue'
+import { VueDatatables182 } from 'vue-datatables-182'
+
+const app = createApp({})
+
+app.use(VueDatatables182, {
+  locale: 'ru',
+  messages: (locale) => ({
+    empty: locale === 'ru' ? 'Записей пока нет.' : 'No records yet.',
+  }),
+})
+```
+
+Конфигурация плагина не является реактивным переключателем. Для смены языка во
+время работы приложения передайте реактивное значение в параметр таблицы:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { DataTable } from 'vue-datatables-182'
+
+const currentLocale = ref('en')
+</script>
+
+<template>
+  <DataTable
+    :locale="currentLocale"
+    row-key="id"
+  />
+</template>
+```
+
+Сообщения только для доступности явно заканчиваются на `AriaLabel`:
+`tableAriaLabel`, `searchAriaLabel`, `paginationAriaLabel`,
+`firstPageAriaLabel`, `previousPageAriaLabel`, `nextPageAriaLabel`,
+`lastPageAriaLabel`, `pageAriaLabel`, `sortAriaLabel`, `selectAllAriaLabel`,
+`selectRowAriaLabel`, `numberingAriaLabel` и `selectionAriaLabel`. Они задают
+доступные имена, но не выводят визуальные заголовки. Функциями являются
+`pageAriaLabel`, `sortAriaLabel` и `selectRowAriaLabel`.
+
+`activateRowLabel` задаёт текст служебной кнопки активации кликабельной строки.
+Кнопка скрыта в обычном состоянии, доступна с клавиатуры и становится видимой
+при получении фокуса, поэтому этот ключ не относится к `aria-label`.
+
+Видимые сообщения: `searchPlaceholder`, `clearSearch`, `rowsPerPage`, `loading`,
+`empty`, `noResults`, `error`, `retry` и функция `pageDetails`. `clearSearch`
+также используется как доступное имя кнопки, поскольку тот же текст показывается
+в стандартном состоянии отсутствия результатов.
+
+Экспортируются `englishMessages`, `russianMessages` и `defaultMessages`;
+`defaultMessages` совпадает с английским словарём. Слоты состояний имеют
+приоритет над соответствующими стандартными сообщениями.

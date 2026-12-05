@@ -35,7 +35,7 @@ const viewportWidth = useViewportWidth(viewport)
 <template>
   <div
     ref="viewport"
-    :aria-label="appearance.isScrollXEnabled() ? messages.tableLabel : undefined"
+    :aria-label="appearance.isScrollXEnabled() ? messages.tableAriaLabel : undefined"
     class="dt182-table-viewport"
     :class="{
       'dt182-table-viewport--scroll': appearance.isScrollXEnabled(),
@@ -54,7 +54,7 @@ const viewportWidth = useViewportWidth(viewport)
     >
     <div
       :aria-busy="state.isLoading"
-      :aria-label="messages.tableLabel"
+      :aria-label="messages.tableAriaLabel"
       class="dt182-table"
       :class="{
         'dt182-table--scroll': appearance.isScrollXEnabled(),

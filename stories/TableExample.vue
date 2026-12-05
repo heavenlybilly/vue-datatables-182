@@ -20,6 +20,7 @@ withDefaults(
   <div :class="['story-table', { 'story-table-bounded': bounded }]">
     <DataTable
       :items="rows"
+      locale="ru"
       row-key="id"
       :source="Source.LOCAL"
       v-bind="tableProps"

@@ -14,3 +14,5 @@ export { defaultRequestAdapter, defaultResponseAdapter } from './components/data
 export * from './types'
 
 export { defaultMessages } from './components/localization/default-messages'
+export { englishMessages } from './components/localization/english-messages'
+export { russianMessages } from './components/localization/russian-messages'

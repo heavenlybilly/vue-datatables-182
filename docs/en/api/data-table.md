@@ -39,7 +39,8 @@ replace the row area without replacing the header or control panels.
 
 | Prop                      | Type                       | Default and behavior                                                              |
 | ------------------------- | -------------------------- | --------------------------------------------------------------------------------- |
-| `messages`                | `Partial<TableMessages>`   | Application configuration or `defaultMessages`; provided keys take precedence     |
+| `locale`                  | `string`                   | Application configuration or `'en'`; built-in locales are `en` and `ru`           |
+| `messages`                | `TableMessagesResolver`    | Function providing targeted overrides for the effective locale                    |
 | `source`                  | `local` or `remote`        | `'remote'`; selects browser processing or server requests                         |
 | `items`                   | `readonly RowItem[]`       | `[]`; source records for `local` mode                                             |
 | `url`                     | `string`                   | `undefined`; a non-empty URL is required in `remote` mode                         |
@@ -159,7 +160,86 @@ See the [state guide](state.md) for normalization and dependent transitions.
 
 ## Messages and localization
 
-Message priority is: `DataTable` prop → application configuration →
-`defaultMessages`. A partial object inherits missing values from the next level.
-Function messages are `page`, `sort`, `selectRow`, `activateRow`, and `pageDetails`.
-State slots take precedence over their default messages.
+The `locale` prop selects the language. Its priority is: `DataTable` prop →
+application configuration → `'en'`. The package includes complete English (`en`)
+and Russian (`ru`) dictionaries. An unknown locale uses English as its base, so an
+application can provide any additional language through `messages`.
+
+```vue
+<script setup lang="ts">
+import { DataTable } from 'vue-datatables-182'
+</script>
+
+<template>
+  <DataTable
+    locale="ru"
+    row-key="id"
+    :messages="
+      (locale) => ({
+        empty: locale === 'ru' ? 'Записей пока нет.' : 'No records yet.',
+      })
+    "
+  />
+</template>
+```
+
+`messages` is a `TableMessagesResolver` function. It receives the effective locale
+and returns `Partial<TableMessages>`. Message priority is: component resolver →
+application resolver → selected built-in dictionary → English dictionary.
+`undefined` values do not override the next level.
+
+Application defaults are configured when installing the plugin:
+
+```ts
+import { createApp } from 'vue'
+import { VueDatatables182 } from 'vue-datatables-182'
+
+const app = createApp({})
+
+app.use(VueDatatables182, {
+  locale: 'ru',
+  messages: (locale) => ({
+    empty: locale === 'ru' ? 'Записей пока нет.' : 'No records yet.',
+  }),
+})
+```
+
+Plugin configuration is not a reactive language switch. To change the language at
+runtime, pass a reactive value to the table prop:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { DataTable } from 'vue-datatables-182'
+
+const currentLocale = ref('en')
+</script>
+
+<template>
+  <DataTable
+    :locale="currentLocale"
+    row-key="id"
+  />
+</template>
+```
+
+Accessibility-only messages explicitly end in `AriaLabel`:
+`tableAriaLabel`, `searchAriaLabel`, `paginationAriaLabel`,
+`firstPageAriaLabel`, `previousPageAriaLabel`, `nextPageAriaLabel`,
+`lastPageAriaLabel`, `pageAriaLabel`, `sortAriaLabel`, `selectAllAriaLabel`,
+`selectRowAriaLabel`, `numberingAriaLabel`, and `selectionAriaLabel`. They provide
+accessible names and do not render visual headings. `pageAriaLabel`,
+`sortAriaLabel`, and `selectRowAriaLabel` are functions.
+
+`activateRowLabel` sets the text of the helper button that activates a clickable
+row. The button is normally hidden, remains keyboard-accessible, and becomes
+visible when focused, so this key does not represent an `aria-label`.
+
+Visible messages are `searchPlaceholder`, `clearSearch`, `rowsPerPage`, `loading`,
+`empty`, `noResults`, `error`, `retry`, and the `pageDetails` function.
+`clearSearch` is also the button's accessible name because the same text appears
+as a visible action in the default no-results state.
+
+The package exports `englishMessages`, `russianMessages`, and `defaultMessages`;
+`defaultMessages` is the English dictionary. State slots take precedence over
+their default messages.

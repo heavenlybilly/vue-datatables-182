@@ -80,7 +80,7 @@ const onClick = () => {
     </span>
     <button
       v-if="column.sortable"
-      :aria-label="messages.sort(column.title || column.field || column.key)"
+      :aria-label="messages.sortAriaLabel(column.title || column.field || column.key)"
       class="dt182-sort-column-btn"
       type="button"
       @click="onClick"

@@ -69,7 +69,7 @@ const rows = computed(() => {
           type="button"
           @click.stop="controller.handlers.rowClick(row.item)"
         >
-          {{ messages.activateRow(row.number) }}
+          {{ messages.activateRowLabel(row.number) }}
         </button>
         <template v-if="column.kind === ColumnKind.DATA">
           <body-cell-slot

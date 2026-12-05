@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import TableExample from './TableExample.vue'
-import { englishMessages } from './messages-en'
 
 const meta = { title: 'Таблица/Доступность и локализация', component: TableExample } satisfies Meta<
   typeof TableExample
@@ -60,10 +59,10 @@ export const Keyboard: Story = {
   },
 }
 export const English: Story = {
-  name: 'Локальная английская конфигурация',
+  name: 'Локальная английская локаль',
   args: {
     tableProps: {
-      messages: englishMessages,
+      locale: 'en',
       selection: true,
       defaultRowsPerPageCount: 5,
       rowsPerPageOptions: [5, 10],
@@ -71,6 +70,12 @@ export const English: Story = {
   },
 }
 export const Empty: Story = {
-  name: 'Переведённое пустое состояние',
-  args: { tableProps: { messages: englishMessages, items: [] } },
+  name: 'Переопределённое пустое состояние',
+  args: {
+    tableProps: {
+      items: [],
+      locale: 'ru',
+      messages: (locale: string) => ({ empty: `${locale}: Записей пока нет.` }),
+    },
+  },
 }

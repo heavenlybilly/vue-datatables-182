@@ -1,6 +1,6 @@
 import type { VNode } from 'vue'
 import type { SortDirection, Source } from './constants'
-import type { TableMessages } from './messages'
+import type { TableLocale, TableMessagesResolver } from './messages'
 import type { RequestAdapter, ResponseAdapter, TableFilter } from './remote'
 import type { RowItem, RowKey, RowKeySelector } from './rows'
 
@@ -10,7 +10,8 @@ export type Sort = {
 } | null
 
 export type DataTableProps<T = RowItem> = {
-  messages?: Partial<TableMessages>
+  locale?: TableLocale
+  messages?: TableMessagesResolver
   source?: Source
   url?: string
   filter?: TableFilter

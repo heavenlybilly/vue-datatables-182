@@ -4,19 +4,16 @@ import type { PluginOptions } from './types'
 
 const VueDatatables182 = {
   install(app: App, options: PluginOptions = {}) {
-    const { csrfToken, requestAdapter, responseAdapter, messages } = options
+    const { csrfToken, locale, messages, requestAdapter, responseAdapter } = options
 
     app.provide(
       pluginConfigurationKey,
       Object.freeze({
         csrfToken,
+        locale,
         requestAdapter,
         responseAdapter,
-        messages: messages
-          ? Object.freeze({
-              ...messages,
-            })
-          : undefined,
+        messages,
       }),
     )
   },

@@ -42,7 +42,8 @@ import 'vue-datatables-182/dist/index.css'
 
 - `DataTable`, `DataTableColumn`, `VueDatatables182`;
 - `Source`, `SortDirection`, `TextAlign`, `Sticky`;
-- `defaultMessages`, `defaultRequestAdapter`, `defaultResponseAdapter`.
+- `defaultMessages`, `englishMessages`, `russianMessages`, `defaultRequestAdapter`,
+  `defaultResponseAdapter`.
 
 `Source`, `SortDirection`, `TextAlign`, and `Sticky` are available as both string
 constants and types.
@@ -56,7 +57,7 @@ constants and types.
 | Controls            | `ToolbarSlotProps`, `SearchSlotProps`, `PaginationSlotProps`, `RowsPerPageSlotProps`                                        |
 | Typed components    | `TypedDataTable<T>`, `TypedDataTableColumn<T>`                                                                              |
 | Records             | `RowItem`, `RowValue`, `RowKey`, `RowKeySelector<T>`                                                                        |
-| Messages and plugin | `TableMessages`, `PageDetailsContext`, `PluginOptions`                                                                      |
+| Messages and plugin | `TableLocale`, `TableMessages`, `TableMessagesResolver`, `PageDetailsContext`, `PluginOptions`                              |
 | `remote` mode       | `TableFilter`, `RequestContext`, `BuiltRequest`, `RequestAdapter`, `BuiltResponse<T>`, `ResponseAdapter<T>`, `TableData<T>` |
 | Request events      | `RequestStartPayload`, `RequestSuccessPayload<T>`, `RequestErrorPayload`, `RequestEndPayload`                               |
 | Row events          | `RowClickPayload<T>`, `SelectionChangePayload<T>`                                                                           |

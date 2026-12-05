@@ -17,11 +17,11 @@ describe('table data states', () => {
       slots: { default: columns },
     })
     await nextTick()
-    expect(wrapper.find('.dt182-data-state--empty').text()).toBe('Нет данных.')
+    expect(wrapper.find('.dt182-data-state--empty').text()).toBe('No records.')
     await wrapper.setProps({ items: [{ id: 1, name: 'Alice' }], searchQuery: undefined })
     const search = wrapper.find('input')
     await search.setValue('missing')
-    expect(wrapper.find('.dt182-data-state--noResults p').text()).toBe('Ничего не найдено.')
+    expect(wrapper.find('.dt182-data-state--noResults p').text()).toBe('No matching records.')
     expect(wrapper.find('.dt182-head').exists()).toBe(true)
     expect(wrapper.find('input').exists()).toBe(true)
     await wrapper.get('.dt182-clear-search').trigger('click')
@@ -38,7 +38,7 @@ describe('table data states', () => {
         rowKey: 'id',
         items: [{ id: 1, name: 'Alice' }],
         searchQuery: 'missing',
-        messages: { clearSearch: 'Reset query' },
+        messages: () => ({ clearSearch: 'Reset query' }),
       },
       slots: { default: columns },
     })
@@ -73,7 +73,7 @@ describe('table data states', () => {
       slots: { default: columns },
     })
     await nextTick()
-    expect(wrapper.find('.dt182-data-state--loading').text()).toContain('Загрузка')
+    expect(wrapper.find('.dt182-data-state--loading').text()).toContain('Loading')
     first.resolve(mockResponse({ items: [{ id: 1, name: 'Alice' }], total: 1 }))
     await flushPromises()
     const reload = wrapper.vm.reload()
@@ -83,7 +83,7 @@ describe('table data states', () => {
     next.resolve({ ok: false, status: 503 } as Response)
     await reload
     await nextTick()
-    expect(wrapper.find('.dt182-data-state--error').text()).toContain('Не удалось')
+    expect(wrapper.find('.dt182-data-state--error').text()).toContain('Could not load records.')
     expect(wrapper.find('.dt182-row').exists()).toBe(false)
     await wrapper.find('.dt182-data-state button').trigger('click')
     await flushPromises()

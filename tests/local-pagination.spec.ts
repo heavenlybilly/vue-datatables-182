@@ -116,7 +116,7 @@ describe('local pagination', () => {
       '2',
       '3',
     ])
-    expect(wrapper.findComponent(PageDetails).text()).toContain('с 1 до 3 из 3')
+    expect(wrapper.findComponent(PageDetails).text()).toBe('1–3 of 3')
     expect(wrapper.findComponent(Root).props('controller').state.page).toBe(1)
     wrapper.unmount()
   })
@@ -125,7 +125,7 @@ describe('local pagination', () => {
     const wrapper = mount(PageDetails, {
       props: { total: 0, filtered: 0, countItems: 0, rowsPerPage: 25, page: 3 },
     })
-    expect(wrapper.text()).toContain('с 0 до 0 из 0')
+    expect(wrapper.text()).toBe('0–0 of 0')
     wrapper.unmount()
   })
 })

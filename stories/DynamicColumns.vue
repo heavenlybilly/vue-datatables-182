@@ -34,6 +34,7 @@ const sticky = ref(false)
     </p>
     <DataTable
       :items="rows"
+      locale="ru"
       row-key="id"
       scroll-x
       :source="Source.LOCAL"

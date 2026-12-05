@@ -12,6 +12,58 @@ columns, server communication, events, and public types. Updating the dependency
 alone is insufficient because removed names and data shapes have no compatibility
 aliases.
 
+## Localization contract change
+
+The current API uses English by default and selects a built-in locale with the
+`locale` prop set to `en` or `ru`. The previous `messages` object is replaced by
+a function that receives the effective locale:
+
+```vue2
+<DataTable :messages="{ empty: 'No records.' }" />
+```
+
+```vue
+<script setup lang="ts">
+import { DataTable } from 'vue-datatables-182'
+</script>
+
+<template>
+  <DataTable
+    locale="ru"
+    row-key="id"
+    :messages="
+      (locale) => ({
+        empty: locale === 'ru' ? 'Нет записей.' : 'No records.',
+      })
+    "
+  />
+</template>
+```
+
+Plugin configuration uses the same shape. If the built-in translation is enough,
+`messages` is not required:
+
+```ts
+import { createApp } from 'vue'
+import { VueDatatables182 } from 'vue-datatables-182'
+
+const app = createApp({})
+
+app.use(VueDatatables182, { locale: 'ru' })
+```
+
+An unknown locale falls back to English. For reactive language switching, the
+application passes its current value to the `locale` prop; plugin configuration
+only provides the default.
+
+Message keys used only for accessibility now have the `AriaLabel` suffix. For
+example, `tableLabel` becomes `tableAriaLabel`, `search` becomes
+`searchAriaLabel`, `page` becomes `pageAriaLabel`, and `sort` becomes
+`sortAriaLabel`. The same rule applies to pagination, selection, and numbering.
+The focusable row-activation button text becomes `activateRowLabel` because it is
+button content rather than an `aria-label`. See the
+[`DataTable` reference](../api/data-table.md) for the complete list.
+
 ## Migration map
 
 ### Environment and registration
