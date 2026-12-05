@@ -31,28 +31,23 @@ describe('table accessibility', () => {
   it('exposes table structure and native controls with labels', async () => {
     const wrapper = table()
     await nextTick()
-    expect(wrapper.find('[role="table"]').attributes('aria-label')).toBe('Таблица данных')
+    expect(wrapper.find('[role="table"]').attributes('aria-label')).toBe('Data table')
     expect(wrapper.findAll('[role="columnheader"]')).toHaveLength(2)
     expect(wrapper.findAll('[role="row"]')).toHaveLength(2)
     expect(wrapper.findAll('[role="cell"]')).toHaveLength(2)
-    expect(wrapper.find('input[type="text"]').attributes('aria-label')).toBe('Поиск')
-    expect(wrapper.find('select').element.closest('label')?.textContent).toContain(
-      'Записей на странице',
-    )
-    expect(wrapper.find('[aria-label="Первая страница"]').element).toHaveProperty('disabled', true)
+    expect(wrapper.find('input[type="text"]').attributes('aria-label')).toBe('Search')
+    expect(wrapper.find('select').element.closest('label')?.textContent).toContain('Rows per page')
+    expect(wrapper.find('[aria-label="First page"]').element).toHaveProperty('disabled', true)
     expect(wrapper.find('[aria-current="page"]').text()).toBe('1')
-    await wrapper.find('[aria-label="Следующая страница"]').trigger('click')
+    await wrapper.find('[aria-label="Next page"]').trigger('click')
     expect(wrapper.find('[aria-current="page"]').text()).toBe('2')
-    expect(wrapper.find('[aria-label="Следующая страница"]').element).toHaveProperty(
-      'disabled',
-      true,
-    )
+    expect(wrapper.find('[aria-label="Next page"]').element).toHaveProperty('disabled', true)
     wrapper.unmount()
   })
 
   it('updates aria-sort through a native button and keeps focus after clearing search', async () => {
     const wrapper = table()
-    const sort = wrapper.find('[aria-label="Сортировать: Name"]')
+    const sort = wrapper.find('[aria-label="Sort by Name"]')
     expect(sort.element.tagName).toBe('BUTTON')
     await sort.trigger('click')
     expect(sort.element.closest('[role="columnheader"]')?.getAttribute('aria-sort')).toBe(
@@ -64,8 +59,8 @@ describe('table accessibility', () => {
     )
     const search = wrapper.find('input[type="text"]')
     await search.setValue('missing')
-    expect(wrapper.find('.dt182-data-state p').text()).toBe('Ничего не найдено.')
-    await wrapper.find('[aria-label="Очистить поиск"]').trigger('click')
+    expect(wrapper.find('.dt182-data-state p').text()).toBe('No matching records.')
+    await wrapper.find('[aria-label="Clear search"]').trigger('click')
     expect(document.activeElement).toBe(search.element)
     expect(wrapper.find('.dt182-row').text()).toContain('Bob')
     wrapper.unmount()
@@ -75,7 +70,7 @@ describe('table accessibility', () => {
     const wrapper = table()
     await wrapper.setProps({ selectionLimit: 1 })
     await wrapper.find('select').setValue('2')
-    const selectAll = wrapper.find<HTMLInputElement>('[aria-label="Выбрать все видимые строки"]')
+    const selectAll = wrapper.find<HTMLInputElement>('[aria-label="Select all visible rows"]')
     await selectAll.trigger('click')
     expect(selectAll.element.indeterminate).toBe(true)
     expect(selectAll.attributes('aria-checked')).toBe('mixed')

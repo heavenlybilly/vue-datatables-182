@@ -5,24 +5,26 @@ export type PageDetailsContext = {
   total: number
 }
 
+export type TableLocale = string
+
 export type TableMessages = {
-  tableLabel: string
-  search: string
+  tableAriaLabel: string
+  searchAriaLabel: string
   searchPlaceholder: string
   clearSearch: string
   rowsPerPage: string
-  pagination: string
-  firstPage: string
-  previousPage: string
-  nextPage: string
-  lastPage: string
-  page: (page: number) => string
-  sort: (title: string) => string
-  selectAll: string
-  selectRow: (number: number) => string
-  activateRow: (number: number) => string
-  numbering: string
-  selection: string
+  paginationAriaLabel: string
+  firstPageAriaLabel: string
+  previousPageAriaLabel: string
+  nextPageAriaLabel: string
+  lastPageAriaLabel: string
+  pageAriaLabel: (page: number) => string
+  sortAriaLabel: (title: string) => string
+  selectAllAriaLabel: string
+  selectRowAriaLabel: (number: number) => string
+  activateRowLabel: (number: number) => string
+  numberingAriaLabel: string
+  selectionAriaLabel: string
   loading: string
   empty: string
   noResults: string
@@ -30,3 +32,5 @@ export type TableMessages = {
   retry: string
   pageDetails: (context: PageDetailsContext) => string
 }
+
+export type TableMessagesResolver = (locale: TableLocale) => Partial<TableMessages>

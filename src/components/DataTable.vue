@@ -14,6 +14,8 @@ import { usePluginConfiguration } from './plugin/configuration'
 import { Source } from './types'
 
 const props = withDefaults(defineProps<DataTableProps>(), {
+  locale: undefined,
+  messages: undefined,
   url: undefined,
   source: Source.REMOTE,
   items: () => [],
@@ -53,7 +55,10 @@ defineSlots<DataTableSlots>()
 
 const pluginConf = usePluginConfiguration()
 
-provideMessages(() => props.messages)
+provideMessages(
+  () => props.locale,
+  () => props.messages,
+)
 
 const columnRegistry = useColumnRegistry<RowItem>()
 const compactWidth = computed(() => {

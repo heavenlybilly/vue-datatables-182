@@ -44,6 +44,7 @@ async function reload() {
     <DataTable
       ref="table"
       :items="items"
+      locale="ru"
       row-key="id"
       selection
       source="local"

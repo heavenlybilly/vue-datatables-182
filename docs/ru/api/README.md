@@ -48,7 +48,8 @@ import 'vue-datatables-182/dist/index.css'
 
 - `DataTable`, `DataTableColumn`, `VueDatatables182`;
 - `Source`, `SortDirection`, `TextAlign`, `Sticky`;
-- `defaultMessages`, `defaultRequestAdapter`, `defaultResponseAdapter`.
+- `defaultMessages`, `englishMessages`, `russianMessages`,
+  `defaultRequestAdapter`, `defaultResponseAdapter`.
 
 Строковые константы `Source`, `SortDirection`, `TextAlign` и `Sticky` также
 доступны как типы.
@@ -62,7 +63,7 @@ import 'vue-datatables-182/dist/index.css'
 | Элементы управления       | `ToolbarSlotProps`, `SearchSlotProps`, `PaginationSlotProps`, `RowsPerPageSlotProps`                                        |
 | Типизированные компоненты | `TypedDataTable<T>`, `TypedDataTableColumn<T>`                                                                              |
 | Записи                    | `RowItem`, `RowValue`, `RowKey`, `RowKeySelector<T>`                                                                        |
-| Сообщения и плагин        | `TableMessages`, `PageDetailsContext`, `PluginOptions`                                                                      |
+| Сообщения и плагин        | `TableLocale`, `TableMessages`, `TableMessagesResolver`, `PageDetailsContext`, `PluginOptions`                              |
 | Режим `remote`            | `TableFilter`, `RequestContext`, `BuiltRequest`, `RequestAdapter`, `BuiltResponse<T>`, `ResponseAdapter<T>`, `TableData<T>` |
 | События запросов          | `RequestStartPayload`, `RequestSuccessPayload<T>`, `RequestErrorPayload`, `RequestEndPayload`                               |
 | События строк             | `RowClickPayload<T>`, `SelectionChangePayload<T>`                                                                           |

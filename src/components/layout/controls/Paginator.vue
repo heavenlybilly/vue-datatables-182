@@ -91,11 +91,11 @@ const onGoLast = () => {
 
 <template>
   <nav
-    :aria-label="messages.pagination"
+    :aria-label="messages.paginationAriaLabel"
     class="dt182-paginator"
   >
     <button
-      :aria-label="messages.firstPage"
+      :aria-label="messages.firstPageAriaLabel"
       class="dt182-paginator-page dt182-paginator-page-arrow"
       :disabled="!canGoPrev"
       type="button"
@@ -107,7 +107,7 @@ const onGoLast = () => {
       ></div>
     </button>
     <button
-      :aria-label="messages.previousPage"
+      :aria-label="messages.previousPageAriaLabel"
       class="dt182-paginator-page dt182-paginator-page-arrow"
       :disabled="!canGoPrev"
       type="button"
@@ -122,7 +122,7 @@ const onGoLast = () => {
       v-for="item of pages"
       :key="item"
       :aria-current="item === props.page ? 'page' : undefined"
-      :aria-label="messages.page(item)"
+      :aria-label="messages.pageAriaLabel(item)"
       class="dt182-paginator-page"
       :class="{
         active: item === props.page,
@@ -133,7 +133,7 @@ const onGoLast = () => {
       {{ item }}
     </button>
     <button
-      :aria-label="messages.nextPage"
+      :aria-label="messages.nextPageAriaLabel"
       class="dt182-paginator-page dt182-paginator-page-arrow"
       :disabled="!canGoNext"
       type="button"
@@ -145,7 +145,7 @@ const onGoLast = () => {
       ></div>
     </button>
     <button
-      :aria-label="messages.lastPage"
+      :aria-label="messages.lastPageAriaLabel"
       class="dt182-paginator-page dt182-paginator-page-arrow"
       :disabled="!canGoNext"
       type="button"

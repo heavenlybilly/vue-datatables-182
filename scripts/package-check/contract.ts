@@ -3,6 +3,7 @@ import {
   type DataTableSlots,
   type RequestAdapter,
   type ResponseAdapter,
+  type TableMessagesResolver,
   defaultMessages,
   defaultRequestAdapter,
   defaultResponseAdapter,
@@ -10,10 +11,13 @@ import {
 
 const request: RequestAdapter = defaultRequestAdapter
 const response: ResponseAdapter = defaultResponseAdapter
+const messages: TableMessagesResolver = (locale) => ({
+  empty: `${locale}: ${defaultMessages.empty}`,
+})
 export const adapters = {
   request,
   response,
-  messages: defaultMessages,
+  messages,
 }
 
 export function checkEvents(emit: DataTableEmits) {

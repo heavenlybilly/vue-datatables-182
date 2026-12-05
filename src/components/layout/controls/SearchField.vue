@@ -37,7 +37,7 @@ const onClearSearch = () => {
     />
     <input
       ref="inputElement"
-      :aria-label="messages.search"
+      :aria-label="messages.searchAriaLabel"
       class="dt182-search-input"
       :placeholder="messages.searchPlaceholder"
       type="text"

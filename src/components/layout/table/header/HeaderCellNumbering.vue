@@ -6,7 +6,7 @@ const messages = useMessages()
 
 <template>
   <div
-    :aria-label="messages.numbering"
+    :aria-label="messages.numberingAriaLabel"
     class="dt182-column dt182-column-numbering"
     role="columnheader"
   >

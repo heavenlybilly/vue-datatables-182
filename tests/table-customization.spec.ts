@@ -35,7 +35,7 @@ describe('table customization', () => {
     expect(wrapper.emitted('update:sort')).toBeUndefined()
     await wrapper.get('.dt182-column').trigger('click')
     expect(wrapper.emitted('update:sort')).toBeUndefined()
-    await wrapper.get('button[aria-label="Сортировать: Name"]').trigger('click')
+    await wrapper.get('button[aria-label="Sort by Name"]').trigger('click')
     expect(wrapper.get('[role="columnheader"]').attributes('aria-sort')).toBe('ascending')
     title.value = 'Updated name'
     await nextTick()
@@ -107,7 +107,7 @@ describe('table customization', () => {
         ],
       },
     })
-    await wrapper.get('[aria-label="Выбрать строку 1"]').trigger('click')
+    await wrapper.get('[aria-label="Select row 1"]').trigger('click')
     expect(wrapper.get('.clear-selection').text()).toBe('1')
     expect(wrapper.get('.dt182-row').classes()).toContain('dt182-row--selected')
     await wrapper.get('.clear-selection').trigger('click')

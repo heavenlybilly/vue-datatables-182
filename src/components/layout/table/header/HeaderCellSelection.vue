@@ -31,7 +31,7 @@ const onClick = () => {
 
 <template>
   <div
-    :aria-label="messages.selection"
+    :aria-label="messages.selectionAriaLabel"
     class="dt182-column dt182-column-selection"
     role="columnheader"
   >
@@ -39,7 +39,7 @@ const onClick = () => {
       <checkbox-element
         v-if="props.selectAllAllowed"
         :disabled="props.disabled"
-        :label="messages.selectAll"
+        :label="messages.selectAllAriaLabel"
         :value="checkboxState"
         @click="onClick"
       />

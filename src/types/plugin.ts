@@ -1,8 +1,9 @@
-import type { TableMessages } from './messages'
+import type { TableLocale, TableMessagesResolver } from './messages'
 import type { RequestAdapter, ResponseAdapter } from './remote'
 
 export interface PluginOptions {
-  readonly messages?: Partial<TableMessages>
+  readonly locale?: TableLocale
+  readonly messages?: TableMessagesResolver
   readonly csrfToken?: string
   readonly requestAdapter?: RequestAdapter
   readonly responseAdapter?: ResponseAdapter

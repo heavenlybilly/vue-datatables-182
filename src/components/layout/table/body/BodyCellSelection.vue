@@ -28,7 +28,7 @@ const onClick = () => {
   <div class="dt182-cell-selection">
     <checkbox-element
       :disabled="props.disabled"
-      :label="messages.selectRow(number)"
+      :label="messages.selectRowAriaLabel(number)"
       :value="checkboxState"
       @click="onClick"
     />

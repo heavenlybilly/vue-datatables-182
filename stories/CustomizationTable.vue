@@ -50,6 +50,7 @@ const items: Item[] = Array.from({ length: 18 }, (_, index) => ({
     :default-selected-row-keys="[1]"
     :density="density"
     :items="items"
+    locale="ru"
     row-key="id"
     :rows-per-page-options="[5, 10]"
     scroll-x
