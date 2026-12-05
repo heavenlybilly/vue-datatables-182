@@ -58,7 +58,7 @@
     "eslint-plugin-import": "^2.30.0",
     "eslint-plugin-prettier": "^5.2.1",
     "eslint-plugin-vue": "^9.28.0",
-    "jsdom": "^26.1.0",
+    "jsdom": "^31.0.1",
     "msw": "^2.15.0",
     "msw-storybook-addon": "^3.0.3",
     "playwright": "^1.63.0",
