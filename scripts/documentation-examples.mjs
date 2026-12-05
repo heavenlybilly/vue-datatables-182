@@ -3,11 +3,11 @@ import { join } from 'node:path'
 
 const documents = [
   'readme.md',
-  'docs/api/data-table.md',
-  'docs/api/data-table-column.md',
-  'docs/guides/migration.md',
-  'docs/guides/typed-table.md',
-  'docs/guides/customization.md',
+  'docs/en/api/data-table.md',
+  'docs/en/api/data-table-column.md',
+  'docs/en/guides/migration.md',
+  'docs/en/guides/typed-table.md',
+  'docs/en/guides/customization.md',
 ]
 
 export const copyDocumentationExamples = async (root, directory) => {

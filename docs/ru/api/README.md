@@ -1,17 +1,17 @@
 # API
 
 Публичный контракт определяет поддерживаемое окружение, формат пакета,
-экспортируемые значения и функциональные границы версии `2.0`. Поведение
-отдельных компонентов раскрывается в профильных справочниках.
+экспортируемые значения и функциональные границы версии `2.0`. Параметры,
+события и поведение компонентов описаны в отдельных справочниках.
 
 ## Документация
 
-- [Таблица `DataTable`](data-table.md): параметры, слоты, события и методы.
-- [Колонка `DataTableColumn`](data-table-column.md): значения, ключи и закрепление.
-- [Состояние](state.md): владение значениями, нормализация и переходы.
-- [Удалённый режим](remote.md): запросы, ответы и адаптеры.
-- [Типизация](../guides/typed-table.md): локальные компоненты с типом записи `T`.
-- [Оформление](../guides/customization.md): `CSS`-переменные и визуальная настройка.
+- [`DataTable`](data-table.md): параметры, слоты, события и методы экземпляра.
+- [`DataTableColumn`](data-table-column.md): значения, ключи, размеры и закрепление.
+- [Состояние](state.md): внутреннее и управляемое состояние, нормализация и переходы.
+- [Режим `remote`](remote.md): запросы, ответы и адаптеры.
+- [Типизация](../guides/typed-table.md): псевдонимы компонентов с типом записи `T`.
+- [Оформление](../guides/customization.md): темы, `CSS`-переменные и внешние элементы управления.
 - [Миграция](../guides/migration.md): переход с `1.x`.
 
 ## Совместимость
@@ -22,7 +22,7 @@
 | `TypeScript`        | `5.5` или новее                                                                                       |
 | Браузеры            | `Firefox 84.0+`; две последние стабильные версии `Chrome`, `Edge` и `Safari`, включая `Safari` на iOS |
 | Сборщики            | `Vite` и `Webpack 5` с поддержкой `ESM`, компонентов `Vue` и `CSS`                                    |
-| Серверный рендеринг | Локальный режим с последующей гидратацией; запрос удалённого режима после монтирования в браузере     |
+| Серверный рендеринг | Режим `local` с последующей гидратацией; запрос режима `remote` после монтирования в браузере         |
 
 `Vue 2`, `Internet Explorer` и версии браузеров вне указанной матрицы
 не поддерживаются.
@@ -63,7 +63,7 @@ import 'vue-datatables-182/dist/index.css'
 | Типизированные компоненты | `TypedDataTable<T>`, `TypedDataTableColumn<T>`                                                                              |
 | Записи                    | `RowItem`, `RowValue`, `RowKey`, `RowKeySelector<T>`                                                                        |
 | Сообщения и плагин        | `TableMessages`, `PageDetailsContext`, `PluginOptions`                                                                      |
-| Удалённый режим           | `TableFilter`, `RequestContext`, `BuiltRequest`, `RequestAdapter`, `BuiltResponse<T>`, `ResponseAdapter<T>`, `TableData<T>` |
+| Режим `remote`            | `TableFilter`, `RequestContext`, `BuiltRequest`, `RequestAdapter`, `BuiltResponse<T>`, `ResponseAdapter<T>`, `TableData<T>` |
 | События запросов          | `RequestStartPayload`, `RequestSuccessPayload<T>`, `RequestErrorPayload`, `RequestEndPayload`                               |
 | События строк             | `RowClickPayload<T>`, `SelectionChangePayload<T>`                                                                           |
 

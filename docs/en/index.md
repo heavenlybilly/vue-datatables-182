@@ -3,17 +3,21 @@ layout: home
 
 hero:
   name: Vue Datatables 182
-  text: Data table for Vue 3
-  tagline: The English documentation is being prepared.
+  text: Table components for Vue 3
+  tagline: TypeScript, local and remote modes, sorting, search, pagination, row selection, and sticky columns.
   actions:
     - theme: brand
-      text: Read in Russian
-      link: /
+      text: Get started
+      link: /guides/getting-started
     - theme: alt
-      text: View on GitHub
-      link: https://github.com/heavenlybilly/vue-datatables-182
+      text: Migrate from 1.x
+      link: /guides/migration
 
 features:
-  - title: Translation in progress
-    details: The complete API reference and guides are currently available in Russian.
+  - title: Vue 3 and TypeScript
+    details: Composition API, strict public types, and typed slots without runtime wrappers.
+  - title: local and remote modes
+    details: Process provided records in the browser or load server data through configurable adapters.
+  - title: Accessibility and keyboard use
+    details: CSS Grid with ARIA table roles, native controls, and keyboard navigation.
 ---

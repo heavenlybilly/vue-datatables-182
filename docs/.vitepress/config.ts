@@ -4,60 +4,60 @@ const russianTheme: DefaultTheme.Config = {
   nav: [
     {
       text: 'Руководства',
-      link: '/guides/getting-started',
+      link: '/ru/guides/getting-started',
     },
     {
       text: 'API',
-      link: '/api/',
+      link: '/ru/api/',
     },
   ],
   sidebar: {
-    '/api/': [
+    '/ru/api/': [
       {
         text: 'API',
         items: [
           {
             text: 'Обзор',
-            link: '/api/',
+            link: '/ru/api/',
           },
           {
             text: 'DataTable',
-            link: '/api/data-table',
+            link: '/ru/api/data-table',
           },
           {
             text: 'DataTableColumn',
-            link: '/api/data-table-column',
+            link: '/ru/api/data-table-column',
           },
           {
             text: 'Состояние',
-            link: '/api/state',
+            link: '/ru/api/state',
           },
           {
             text: 'Удалённый режим',
-            link: '/api/remote',
+            link: '/ru/api/remote',
           },
         ],
       },
     ],
-    '/guides/': [
+    '/ru/guides/': [
       {
         text: 'Руководства',
         items: [
           {
             text: 'Начало работы',
-            link: '/guides/getting-started',
+            link: '/ru/guides/getting-started',
           },
           {
-            text: 'Типизация строк',
-            link: '/guides/typed-table',
+            text: 'Типизация записей',
+            link: '/ru/guides/typed-table',
           },
           {
             text: 'Оформление',
-            link: '/guides/customization',
+            link: '/ru/guides/customization',
           },
           {
             text: 'Миграция с 1.x',
-            link: '/guides/migration',
+            link: '/ru/guides/migration',
           },
         ],
       },
@@ -89,11 +89,53 @@ const russianTheme: DefaultTheme.Config = {
 const englishTheme: DefaultTheme.Config = {
   nav: [
     {
-      text: 'Home',
-      link: '/en/',
+      text: 'Guides',
+      link: '/guides/getting-started',
+    },
+    {
+      text: 'API',
+      link: '/api/',
     },
   ],
-  sidebar: [],
+  sidebar: {
+    '/api/': [
+      {
+        text: 'API',
+        items: [
+          { text: 'Overview', link: '/api/' },
+          { text: 'DataTable', link: '/api/data-table' },
+          { text: 'DataTableColumn', link: '/api/data-table-column' },
+          { text: 'State', link: '/api/state' },
+          { text: 'remote mode', link: '/api/remote' },
+        ],
+      },
+    ],
+    '/guides/': [
+      {
+        text: 'Guides',
+        items: [
+          { text: 'Getting started', link: '/guides/getting-started' },
+          { text: 'Record typing', link: '/guides/typed-table' },
+          { text: 'Styling', link: '/guides/customization' },
+          { text: 'Migration from 1.x', link: '/guides/migration' },
+        ],
+      },
+    ],
+  },
+  editLink: {
+    pattern: 'https://github.com/heavenlybilly/vue-datatables-182/edit/dev/docs/:path',
+    text: 'Edit this page',
+  },
+  lastUpdated: { text: 'Updated' },
+  outline: { label: 'On this page' },
+  docFooter: { prev: 'Previous page', next: 'Next page' },
+  darkModeSwitchLabel: 'Appearance',
+  lightModeSwitchTitle: 'Switch to light theme',
+  darkModeSwitchTitle: 'Switch to dark theme',
+  sidebarMenuLabel: 'Menu',
+  returnToTopLabel: 'Return to top',
+  langMenuLabel: 'Change language',
+  externalLinkIcon: true,
 }
 
 export default defineConfig({
@@ -106,26 +148,38 @@ export default defineConfig({
       vue2: 'vue',
     },
   },
-  rewrites: {
-    'api/README.md': 'api/index.md',
+  rewrites(id) {
+    if (id === 'en/api/README.md') {
+      return 'api/index.md'
+    }
+
+    if (id === 'ru/api/README.md') {
+      return 'ru/api/index.md'
+    }
+
+    if (id.startsWith('en/')) {
+      return id.slice(3)
+    }
+
+    return id
   },
   srcExclude: ['development/**'],
 
   locales: {
     root: {
-      label: 'Русский',
-      lang: 'ru-RU',
-      title: 'Vue Datatables 182',
-      description: 'Доступный компонент таблицы данных для Vue 3',
-      themeConfig: russianTheme,
-    },
-    en: {
       label: 'English',
       lang: 'en-US',
-      link: '/en/',
       title: 'Vue Datatables 182',
-      description: 'Accessible data table component for Vue 3',
+      description: 'Accessible table components for Vue 3',
       themeConfig: englishTheme,
+    },
+    ru: {
+      label: 'Русский',
+      lang: 'ru-RU',
+      link: '/ru/',
+      title: 'Vue Datatables 182',
+      description: 'Доступные компоненты таблицы для Vue 3',
+      themeConfig: russianTheme,
     },
   },
 
@@ -135,7 +189,7 @@ export default defineConfig({
       provider: 'local',
       options: {
         locales: {
-          root: {
+          ru: {
             translations: {
               button: {
                 buttonText: 'Поиск',
