@@ -74,7 +74,7 @@
     "stylelint-config-standard-scss": "^13.1.0",
     "stylelint-order": "^6.0.4",
     "stylelint-scss": "^6.9.0",
-    "typescript": "^5.5.4",
+    "typescript": "^7.0.2",
     "vite": "^6.4.4",
     "vite-svg-loader": "^4.0.0",
     "vitepress": "^1.6.4",
