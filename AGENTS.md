@@ -1,181 +1,110 @@
-# Инструкции по работе с `vue-datatables-182`
+# Repository Instructions — `vue-datatables-182`
 
-Инструкции действуют для всего репозитория. Ручное редактирование выполняется
-через `vim`. Изменения пользователя сохраняются. Необходимые зависимости
-устанавливаются и обновляются в рамках задачи без отдельного согласования;
-`package-lock.json` синхронизируется с `package.json`.
+## General Rules
 
-## Проект и контракт
+- These instructions apply to the entire repository.
+- Preserve existing user changes.
+- Use `vim` for manual file editing.
+- Install and update required dependencies without additional approval. Keep `package-lock.json` synchronized with `package.json`.
+- Version changes, release tags, and package publishing require an explicit user request.
 
-Основа проекта — `Vue ^3.5.0`, `Composition API`, `TypeScript` и `CSS Grid`
-с табличными ролями `ARIA`. Основной контракт описан в [публичном API](docs/ru/api/README.md),
-пользовательские справочники — [DataTable](docs/ru/api/data-table.md) и
-[DataTableColumn](docs/ru/api/data-table-column.md). Переход с `1.x` описан в
-[руководстве по миграции](docs/ru/guides/migration.md), статус выпуска — в
-[плане релиза](docs/development/release-plan.md).
+## Project
 
-Реализуется `API 2.0`. Изменение версии является отдельной задачей выпуска.
+The project uses Vue 3, Composition API, TypeScript, CSS Grid, and ARIA.
 
-Поддерживаются локальный и удалённый режимы, одна сортировка, поиск, пагинация,
-выбор текущей страницы, слоты состояний, закрепление и локализация. Поддержка
-`Vue 2`, виртуализация, несколько одновременных сортировок и перенос выбора
-между страницами не входят в `2.0`.
+Public API references:
 
-## Команды
+- [API](docs/en/api/README.md)
+- [DataTable](docs/en/api/data-table.md)
+- [DataTableColumn](docs/en/api/data-table-column.md)
+- [Customization](docs/ru/guides/customization.md)
 
-Окружение — `Node 24`. Установка зависимостей — `npm ci`.
+Public types are located in `src/types/`. The package entry point is `src/index.ts`.
 
-| Команда                                       | Результат                                                                                                                        |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run check:types`                         | Проверка типов через `vue-tsc` без создания файлов                                                                               |
-| `npm test`                                    | Тесты `Vitest` и отчёт покрытия `V8`                                                                                             |
-| `npm run test:watch`                          | Тесты в режиме наблюдения                                                                                                        |
-| `npm run lint` / `npm run lint:fix`           | `ESLint` и `Prettier`, включая сценарии и проверочные приложения                                                                 |
-| `npm run stylelint` / `npm run stylelint:fix` | Проверка `SCSS` и стилей компонентов `Vue`                                                                                       |
-| `npm run check:code`                          | Типы, тесты и линтеры                                                                                                            |
-| `npm run build`                               | Код через `Vite`, декларации через `vue-tsc`/`Rollup`, проверенные файлы в `dist`                                                |
-| `npm pack`                                    | Сборка через `prepack` и создание архива                                                                                         |
-| `npm run check:package`                       | Проверка установленного архива: примеры, `Vue`/`TypeScript`, `Vite`/`Webpack 5`, серверный рендеринг и восстановление на клиенте |
-| `npm run storybook`                           | Каталог сценариев на `http://localhost:6006`                                                                                     |
-| `npm run build:storybook`                     | Статический каталог в `storybook-static`                                                                                         |
-| `npm run benchmark:local`                     | Измерения локальной обработки и монтирования в `jsdom`                                                                           |
+## Architecture
 
-Команда `check:package` устанавливает зависимости временного приложения
-и не запускает сервер. Параметр `--keep` сохраняет приложение для диагностики:
-`npm run check:package -- --keep`. Интерактивные сценарии находятся в `Storybook`.
+Maintain clear separation of responsibilities between architectural layers:
 
-## Архитектура
+- `Core` — state management and state transition normalization.
+- `DataProvider` — data retrieval and processing.
+- `ColumnRegistry` / `ColumnObserver` — column registration and reactive metadata.
+- `Controller` — action handlers and derived UI state.
+- `Layout` — rendering and UI controls.
+- `Plugin` / `Localization` — application-scoped configuration.
 
-- `Core`: `useOwnedField`, `useQueryState`, `useSelectionState` и нормализация переходов.
-- `DataProvider`: обработка локальных записей без мутаций, HTTP-адаптеры,
-  отложенный запуск, отмена запросов и `reload`.
-- `ColumnRegistry`/`ColumnObserver`: декларативные колонки, проверка конфигурации
-  и реактивные метаданные.
-- `Controller`: обработчики действий и вычисленные данные интерфейса.
-- `Layout`: отображение, общие дорожки сетки, смещения закрепления, состояния
-  и стандартные элементы управления.
-- Плагин и локализация: `provide`/`inject` в пределах приложения,
-  без изменяемой конфигурации на уровне модуля.
+Primary data flow: props → `Core` → `DataProvider` → `Controller` → `Layout`.
 
-Реализация находится в
-`src/components/{core,data,columns,controller,layout,plugin,localization}`.
-Тесты — `tests/`, сценарии — `stories/`, настройки `Storybook` — `.storybook/`,
-сборка — `config/`, проверочное приложение — `scripts/package-check/`.
+Implementation resides in `src/components/`, tests in `tests/`, stories in `stories/`, and build configuration in `config/`.
 
-Поток данных: параметры → `Core` → `DataProvider` → `Controller` → `Layout`.
-Синхронизация объединяет изменения одного цикла обновления. Визуальные изменения
-и выбор не запускают запрос. Серверный рендеринг локальной таблицы включает
-колонки и строки; удалённый запрос начинается после монтирования.
+## Code Quality
 
-## Оформление кода
+- Follow SOLID principles, particularly the Single Responsibility Principle.
+- Keep files and functions small and focused.
+- Prioritize readability over brevity. Do not compress code merely to reduce line count.
+- Format non-empty objects and object types across multiple lines.
+- Always use curly braces for `if` / `else` blocks.
+- Separate logical groups of statements with blank lines.
+- Avoid redundant comments and debugging code.
+- Follow existing ESLint, Prettier, and Stylelint configurations. Do not disable rules without justification.
 
-Файлы имеют одну ответственность и небольшой размер. Лишние комментарии
-и отладочный `console.log` исключаются. Имена функций композиции — `useName.ts`,
-компонентов — `PascalCase.vue`, утилит — `kebab-case.ts`.
+File naming conventions:
 
-В `src` и `scripts` непустые объекты и объектные типы записываются на нескольких
-строках. Условия `if`/`else` оформляются блоками с фигурными скобками.
-Пустые строки отделяют смысловые группы; связанные последовательные вызовы
-и присваивания располагаются вместе. Сжатие кода ради уменьшения числа строк
-не допускается.
+- Composables: `useName.ts`.
+- Components: `PascalCase.vue`.
+- Utilities: `kebab-case.ts`.
 
-Применяются действующие правила `ESLint`, `Prettier` и `Stylelint` без отключения
-ради отдельной правки. Отступ — два пробела, точки с запятой отсутствуют,
-кавычки одинарные, завершающие запятые сохраняются. Атрибуты `Vue` располагаются
-по алфавиту, по одному на строку; события в шаблонах записываются в `kebab-case`.
-Порядок импортов определяется `.prettierrc.json`; для `src/` используется `@/`.
+Use the `@/` alias for imports from `src/`.
 
-## Типы и поведение
+## Invariants
 
-Публичные типы находятся в `src/types/*.ts`, точка входа — `src/index.ts`.
-Контракт слотов и экземпляров генерируется из однофайловых компонентов `Vue`.
-Локальные аннотации `TypedDataTable<Item>` и `TypedDataTableColumn<Item>`
-специализируют исходные компоненты без обёрток во время выполнения; обычные
-импорты сохраняют общий тип `RowItem`.
-Строгая типизация проверяется в `scripts/package-check`, включая ожидаемые
-ошибки в слотах шаблонов. Автоматический вывод типа записи из `items`
-для слотов шаблона не обещается. Подсказки параметров, слотов, событий
-и методов сохраняются; ручные заглушки не заменяют сгенерированные декларации.
+- Do not mutate component props, data records, or VNode props.
+- Preserve reactivity, stable keys, and public type safety.
+- Do not replace generated type declarations with handwritten stubs.
+- UI-only and row selection changes must not trigger data requests.
+- Account for SSR when accessing browser APIs.
+- Clean up event listeners, timers, and pending requests when components are unmounted.
+- Preserve accessibility and keyboard navigation.
+- Use public CSS custom properties for styling.
+- Maintain compatibility with Firefox 84.0 and the supported Vue version range.
+- Avoid unnecessary breaking changes to the public API.
 
-Параметры компонентов, `items` и параметры `VNode` не мутируются.
-Управляемый режим определяется при монтировании, начальные параметры читаются
-один раз. Ключи колонок стабильны; обычные обновления не требуют повторного
-монтирования. Ширина закреплённой колонки — положительная величина в `px`.
-Слот `cell` меняет отображение; поиск и сортировка используют `value` или `field`.
+## Commands
 
-Оформление задаётся публичными CSS-переменными с запасными значениями `var()`,
-без перекрытия темы родителя. Контракт — [оформление](docs/ru/guides/customization.md).
-Сортировку активирует только отдельная кнопка полной высоты. Слот `header`
-меняет содержимое заголовка. Флажок сохраняет стандартный `input`.
-Плотность, оформление и слоты не инициируют удалённый запрос.
+Use Node.js 24 and install dependencies with `npm ci`.
 
-Параметр `rowKey` обязателен: уникальная строка или конечное число. Выбор
-ограничен текущей страницей и не инициирует запрос. Действия оформляются
-обычной `DataTableColumn` со слотом `cell`; отдельного слота `actions` нет.
-Интерактивные элементы внутри ячейки используют `@click.stop`, если нажатие
-не должно выбирать строку. Кнопки и поля — стандартные HTML-элементы
-с доступными именами и клавиатурным управлением.
+| Command | Purpose |
+| --- | --- |
+| `npm run check:types` | Type checking |
+| `npm test` | Unit tests |
+| `npm run lint` | Code linting |
+| `npm run stylelint` | Style linting |
+| `npm run check:code` | Comprehensive code validation |
+| `npm run build` | Package build |
+| `npm run check:package` | Package validation |
+| `npm run storybook` | Start Storybook |
+| `npm run build:storybook` | Build Storybook |
+| `npm run test:storybook` | Browser tests |
+| `npm run benchmark:local` | Performance benchmarks |
 
-Доступ к `window` и `document` учитывает серверный рендеринг.
-Обработчики событий, таймеры и запросы освобождаются при завершении работы.
+## Validation
 
-## Проверка изменений
+- Cover behavioral changes with regression tests.
+- Test observable behavior rather than implementation details.
+- Restore mocks and stubs after tests.
+- Select validation steps appropriate to the scope of changes.
+- Validate public API, exports, and declaration changes using `check:package`.
+- Validate UI changes through Storybook.
+- Keep documentation, stories, and `CHANGELOG` up to date.
+- Do not treat a successful build as evidence that browser tests have passed.
 
-- Изменения поведения сопровождаются проверкой регрессии в `tests/`.
-  `Vitest` использует `jsdom`, явные импорты и восстановление подмен.
-  Проверяется результат, а не внутренняя реализация.
-- Изменения кода и API проверяются через `check:code`, стили — также через `stylelint`.
-- Экспорты, декларации, сборка и примеры документации проверяются через
-  `check:package`: архив, приложения `Vue`/`TypeScript`, сборщики, серверный
-  рендеринг, восстановление на клиенте и сохранение CSS.
-- Сценарии проверяются через `build:storybook` и соответствующие интерактивные
-  проверки в браузере. Сборка каталога сама по себе не выполняет эти проверки.
-- Для документации проверяются ссылки и форматирование; для `SVG` — XML
-  и отображение. Полный набор проверок кода без причины не повторяется.
-- Изменение публичного контракта отражается в справочниках, миграции,
-  `CHANGELOG` и сценариях.
+## Build and Publishing
 
-Инструкции ручной проверки находятся в
-[руководстве Storybook](docs/development/storybook.md).
+- Preserve the package contract: ESM, CSS, and TypeScript declarations.
+- Do not manually edit generated artifacts.
+- Avoid introducing unnecessary runtime dependencies.
+- Do not modify the publishing workflow unless explicitly requested.
 
-## Сборка и выпуск
+Additional documentation:
 
-Формат пакета — `ESM`, `CSS` и типы. Единственная внешняя зависимость — `Vue`.
-Целевая настройка JavaScript и CSS — `firefox84`. API браузера и свойства CSS,
-отсутствующие в `Firefox 84.0`, используются только с совместимым запасным
-решением. Настройка сборки преобразует синтаксис, но не добавляет полифиллы API
-среды выполнения.
-
-Зависимости разработки `Vue` и `@vue/server-renderer` закреплены на `3.5.0`
-для совместимых деклараций; диапазон зависимости потребителя — `^3.5.0`.
-Архив ограничен тремя файлами `dist`, `readme.md`, `LICENSE` и `package.json`.
-Экспортируются `dist/index.js`, `dist/index.d.ts` и отдельный `dist/index.css`.
-CSS отмечен в `sideEffects`.
-
-Сборка создаёт `build/package` и переносит файлы в `dist` после проверки.
-Каталог `build/types` содержит промежуточные декларации; итоговый
-`dist/index.d.ts` обязателен. Сгенерированные файлы не редактируются вручную.
-При ошибке сборки `dist` удаляется. Команда `npm pack` запускает сборку через `prepack`.
-
-В `CI` используется `Node 24`: типы, тесты, линтеры,
-`test:release`, `check:package`, `build:storybook` и `test:storybook` в `Chromium`.
-Браузерные проверки используют `config/storybook-tests.ts` и интеграцию
-`Storybook` с `Vitest`. Плагины `Vue` берутся из `Storybook` и не добавляются
-повторно в конфигурацию тестов.
-
-Команда `check:package -- --output release` сохраняет только проверенный архив
-и манифест `SHA-512`. Команда `check:release` проверяет точное соответствие
-`v<version>`, поддерживает каналы `alpha`, `beta`, `rc` и `latest` для стабильной
-версии; при передаче архива сверяет метаданные и контрольную сумму.
-После успешного завершения проверок публикация получает артефакт `Node 24`
-и запускает `npm publish` для архива с `--ignore-scripts`, без пересборки.
-Авторизация публикации — `Trusted Publishing` через `OIDC`; право
-`id-token: write` предоставлено только заданию публикации. Секрет `NPM_TOKEN`
-не используется. Настройка аккаунтов описана в
-[руководстве по публикации](docs/development/publishing.md).
-Создание тегов выпуска и публикация требуют прямого запроса пользователя.
-
-Ручные проверки `Firefox 84.0` и актуального `Firefox` являются обязательными
-условиями выпуска. Они выполняются пользователем по
-[перечню проверок](docs/development/storybook.md).
-Модульные тесты и сборка `Storybook` не подтверждают их прохождение.
+- [Storybook](docs/development/storybook.md)
+- [Publishing](docs/development/publishing.md)
