@@ -3,11 +3,15 @@
   "version": "2.0.0",
   "description": "Accessible Vue 3 data table with TypeScript, server-side pagination, sorting, search, row selection and sticky columns",
   "license": "MIT",
-  "homepage": "https://github.com/heavenlybilly/vue-datatables-182#readme",
+  "homepage": "https://heavenlybilly.github.io/vue-datatables-182/",
   "main": "dist/index.js",
   "module": "dist/index.js",
   "type": "module",
   "types": "dist/index.d.ts",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "lint": "npx eslint ./ .storybook --ext .ts,.vue,.js,.cjs,.mjs --ignore-path .eslintignore",
